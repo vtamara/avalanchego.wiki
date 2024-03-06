@@ -38,5 +38,8 @@ ulimit -n 32768
 bin/keys
 ```
 
+# Using other packages of ava-labs
 
-Practically the analogous  procedure allows to compile subnet-evm and many others in ava-labs  (although the versions must be fixed and replaced by new versions that run in adJ in an iterative process --we had to prepare 3 versions of avalanchego).
+Practically the analogous  procedure allows to compile `subnet-evm` and many others in `ava-labs`  (although the versions must be fixed and replaced by new versions that run in adJ in an iterative process --we had to prepare 3 versions of avalanchego).
+
+Our strategy has been to create branches with the same release version but adding adJ74, but avoiding `-` in the name of the branch that resulted problematic for `go mod tidy`
