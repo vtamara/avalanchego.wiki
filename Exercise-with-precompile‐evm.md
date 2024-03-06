@@ -17,3 +17,11 @@ npm ERR! A complete log of this run can be found in: /home/vtamara/.npm/_logs/20
 ```
 
 However `yarn install` worked fine.
+
+
+```
+ % bin/avalanche-network-runner server --log-level debug --port=":8080" --grpc-gateway-port=":8081"
+[03-06|08:40:12.186] INFO server/server.go:175 dialing gRPC server for gRPC gateway {"port": ":8080"}
+[03-06|08:40:12.186] INFO server/server.go:165 serving gRPC server {"port": ":8080"}
+[03-06|08:40:12.258] INFO server/server.go:199 serving gRPC gateway {"port": ":8081"}
+```
