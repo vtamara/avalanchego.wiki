@@ -39,4 +39,4 @@ bin/keys
 ```
 
 
-Practically the analogous  procedure allows to compile subnet-evm and many others in ava-labs  (although the versions must be fixed and replaced by new versions that run in adJ).
+Practically the analogous  procedure allows to compile subnet-evm and many others in ava-labs  (although the versions must be fixed and replaced by new versions that run in adJ in an iterative process --we had to prepare 3 versions of avalanchego).
