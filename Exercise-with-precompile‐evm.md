@@ -57,3 +57,15 @@ Downgrading the version of avalanchego to 1.10.11 advances more and changes the 
 ```
 [03-06|11:28:35.416] WARN server/server.go:365 start failed to complete {"error": "node \"node5\" failed to become healthy within timeout, or network stopped"} 
 ```
+Using version 1.10.13 gives some hope and then stops with:
+
+```
+[node5] DEBUG[03-06|12:19:31.780] <C Chain> github.com/ava-labs/coreth/peer/network.go:386: forwarding AppRequestFailed to SDK router nodeID=NodeID-MFrZFVCXPv5i
+Cn6M9K6XduxGTYp891xXZ requestID=639                                            
+[03-06|12:19:36.459] ERROR server/server.go:374 network never became healthy {"error": "node \"node1\" failed to become healthy within timeout, or network stopp
+ed"}                                                                            
+[03-06|12:19:36.459] INFO server/server.go:874 removing network                
+[03-06|12:19:36.459] DEBUG local/network.go:808 removing node {"name": "node5"} 
+```
+
+```
