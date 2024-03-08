@@ -1,9 +1,7 @@
 
 ## A local environment in OpenBSD/adJ 7.4 for the course Customizing the EVM
 
-The course Customizing the EVM available in March 2024 at <https://academy.avax.network/course/customize-evm>  has one section titled `Local Development Environment Setup` with instructions for Mac or Linux, see https://academy.avax.network/path-player?courseid=customize-evm&unit=64acc28c58ec49ae3f0c40f0Unit
-
-We were able to port to OpenBSD/adJ 7.4 the tools of Avalanche presented in that course, the main idea for the porting was summarized in this PR, besides that we just replicated versions and replaced modules with ported ones in the file `go.mod`.  We left the ported tools in the following github repositories:
+The course Customizing the EVM available in March 2024 at <https://academy.avax.network/course/customize-evm>  has one section titled `Local Development Environment Setup` with instructions for Mac and Linux (see https://academy.avax.network/path-player?courseid=customize-evm&unit=64acc28c58ec49ae3f0c40f0Unit ).  We were able to port to OpenBSD/adJ 7.4 the tools required in that course.  The main idea for the porting was summarized in this [Pull Request](https://github.com/ava-labs/avalanchego/pull/2809). Besides that we just replicated versions, improved portability of a couple of bash scripts and replaced modules with ported ones in the file `go.mod`.  The ported tools necessary for this course were:
 
 | Repository | Tagged version in original repository | Branch in forked repository (vtamara) | Notes |  PRs |
 |---|---|---|---|---|
