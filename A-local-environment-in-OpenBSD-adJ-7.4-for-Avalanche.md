@@ -101,7 +101,7 @@ You can try the binary with the option -v, something like:
         Precompile-EVM/v0.1.4 Subnet-EVM/v0.5.6 [AvalancheGo=v1.10.11, rpcchainvm=28]
 
 
-## Notes about using the tools
+## 3. Notes about using the tools for the exercises of the course
 
 I took a long time for us to realize that the exercises of the course need to be donde from the directory `$GOPATH/src/github.com/ava-labs/precompile-evm`  start with:
 
