@@ -1,11 +1,11 @@
 
-### A local environment in OpenBSD/adJ 7.4 for the course Customizing the EVM
+# A local environment in OpenBSD/adJ 7.4 for the course Customizing the EVM
 
 The course Customizing the EVM available in March 2024 at <https://academy.avax.network/course/customize-evm>  has one section titled `Local Development Environment Setup` with instructions for Mac and Linux (see https://academy.avax.network/path-player?courseid=customize-evm&unit=64acc28c58ec49ae3f0c40f0Unit ).  We were able to port to OpenBSD/adJ 7.4 the tools required in that course and to adapt the instructions.
 
 In this article we list the tools ported, present instructions to setup a local environment in OpenBSD/adJ 7.4 and add some notes about using the tools required in that course.
 
-## Porting tools to OpenBSD/adJ 7.4
+## 1. Porting tools to OpenBSD/adJ 7.4
 
 The main idea for the porting was summarized in this [Pull Request](https://github.com/ava-labs/avalanchego/pull/2809). Besides that we just replicated versions, improved portability of a couple of bash scripts and replaced modules with ported ones in the file `go.mod`.  The ported tools necessary for this course were:
 
@@ -19,9 +19,9 @@ The main idea for the porting was summarized in this [Pull Request](https://gith
 | ava-labs/coreth | [v0.13.0-rc.0](https://github.com/ava-labs/coreth/releases/tag/v0.13.0-rc.0) | [v0.13.0rc.0adJ74](https://github.com/vtamara/coreth/tree/v0.13.0rc.0adJ74) | | [510](https://github.com/ava-labs/coreth/pull/510) |
 
 
+## 2. Instructions to setup a local environment on OpenBSD/adJ 7.4
 
-
-Here we give brief instructions to use OpenBSD/adJ 7.4 as local environment, takin advantage that it already comes with:
+adJ 7.4 already comes with the following tools:
 
 * node 18.18.0
 * vim 9.0.1897 instead of VSCode
@@ -29,13 +29,13 @@ Here we give brief instructions to use OpenBSD/adJ 7.4 as local environment, tak
 We will follow the same order of presentation of the mentioned course but skipping the sections about node and VScode.
 
 
-# Install go
+### 2.1 Install go
 
 OpenBSD/adJ 7.4 by default has go v.1.21 but for avalanche it was better 1.22, we prepared a package (not signed) installable with:
 
         doas pkg_add doas pkg_add -D unsigned http://adJ.pasosdeJesus.org/pub/AprendiendoDeJesus/7.4-extra/go-1.22.0p0.tgz
 
-# Add Go to PATH and set Environment Variables
+### 2.2 Add Go to PATH and set Environment Variables
 
 Since we use `zsh` (see <https://gitlab.com/pasosdeJesus/adJ/-/tree/main/arboldd/usr/local/share/adJ/archconf?ref_type=heads>), we added the following lines to `~/.zshrc`:
 
@@ -45,13 +45,13 @@ Since we use `zsh` (see <https://gitlab.com/pasosdeJesus/adJ/-/tree/main/arboldd
         export AVALANCHEGO_EXEC_PATH="${GOPATH}/src/github.com/ava-labs/avalanchego/build/avalanchego"
         export AVALANCHEGO_PLUGIN_PATH="${GOPATH}/src/github.com/ava-labs/avalanchego/build/plugins
 
-# Installing Avalanche Network Runner
+### 2.3 Installing Avalanche Network Runner
 
 Since there is not binaries for OpenBSD/adJ, we have to build them with the following procedure:
 
 
 
-
+## Notes about using the tools
 
 ```
 % node -v
