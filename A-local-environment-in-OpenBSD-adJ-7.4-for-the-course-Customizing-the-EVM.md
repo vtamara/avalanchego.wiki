@@ -1,7 +1,13 @@
 
-## A local environment in OpenBSD/adJ 7.4 for the course Customizing the EVM
+### A local environment in OpenBSD/adJ 7.4 for the course Customizing the EVM
 
-The course Customizing the EVM available in March 2024 at <https://academy.avax.network/course/customize-evm>  has one section titled `Local Development Environment Setup` with instructions for Mac and Linux (see https://academy.avax.network/path-player?courseid=customize-evm&unit=64acc28c58ec49ae3f0c40f0Unit ).  We were able to port to OpenBSD/adJ 7.4 the tools required in that course.  The main idea for the porting was summarized in this [Pull Request](https://github.com/ava-labs/avalanchego/pull/2809). Besides that we just replicated versions, improved portability of a couple of bash scripts and replaced modules with ported ones in the file `go.mod`.  The ported tools necessary for this course were:
+The course Customizing the EVM available in March 2024 at <https://academy.avax.network/course/customize-evm>  has one section titled `Local Development Environment Setup` with instructions for Mac and Linux (see https://academy.avax.network/path-player?courseid=customize-evm&unit=64acc28c58ec49ae3f0c40f0Unit ).  We were able to port to OpenBSD/adJ 7.4 the tools required in that course and to adapt the instructions.
+
+In this article we list the tools ported, present instructions to setup a local environment in OpenBSD/adJ 7.4 and add some notes about using the tools required in that course.
+
+## Porting tools to OpenBSD/adJ 7.4
+
+The main idea for the porting was summarized in this [Pull Request](https://github.com/ava-labs/avalanchego/pull/2809). Besides that we just replicated versions, improved portability of a couple of bash scripts and replaced modules with ported ones in the file `go.mod`.  The ported tools necessary for this course were:
 
 | Repository | Tagged version in original repository | Branch in forked repository (vtamara) | Notes |  PRs |
 |---|---|---|---|---|
@@ -11,6 +17,8 @@ The course Customizing the EVM available in March 2024 at <https://academy.avax.
 | ava-labs/avalanchego  | [v1.10.11](https://github.com/ava-labs/avalanchego/releases/tag/v1.10.11) | [v1.10.11adJ74](https://github.com/vtamara/avalanchego/tree/v1.10.11adJ74) | In some CPUs the dependency `blst` produces segmentation faults | |
 | ava-labs/avalanche-network-runner  | [v1.7.6](https://github.com/ava-labs/avalanche-network-runner/releases/tag/v1.7.6) | [v1.7.6adJ74](https://github.com/vtamara/avalanche-network-runner/tree/v1.7.6adJ74) | | [707](https://github.com/ava-labs/avalanche-network-runner/pull/707)|
 | ava-labs/coreth | [v0.13.0-rc.0](https://github.com/ava-labs/coreth/releases/tag/v0.13.0-rc.0) | [v0.13.0rc.0adJ74](https://github.com/vtamara/coreth/tree/v0.13.0rc.0adJ74) | | [510](https://github.com/ava-labs/coreth/pull/510) |
+
+
 
 
 Here we give brief instructions to use OpenBSD/adJ 7.4 as local environment, takin advantage that it already comes with:
