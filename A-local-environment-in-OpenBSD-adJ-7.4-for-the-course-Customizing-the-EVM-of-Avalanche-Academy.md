@@ -46,8 +46,8 @@ Since we recommend `zsh` with some configuration scripts (see <https://gitlab.co
 
 Since there is not binaries for OpenBSD/adJ, we have to build them with the following procedure:
 
-        mkdir -p comp/go
-        cd comp/go
+        mkdir -p ~/comp/go
+        cd ~/comp/go
         git clone -b v1.7.6adJ74 git@github.com:vtamara/avalanche-network-runner
         cd avalanche-network-runner
         ./scripts/build.sh
