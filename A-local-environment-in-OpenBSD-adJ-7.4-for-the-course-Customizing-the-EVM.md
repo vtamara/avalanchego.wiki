@@ -8,6 +8,7 @@ We were able to port to OpenBSD/adJ 7.4 the tools of Avalanche presented in that
 | Repository | Tagged version in original repository (ava-labs) | Branch in forked repository (vtamara) | Notes |  PRs |
 |---|---|---|---|---|
 | avalanchego | [master](https://github.com/ava-labs/avalanchego) | [adJ74fpebble](https://github.com/vtamara/avalanchego/tree/adJ74fpebble) | In some CPUs the dependency `blst` produces segmentation faults |   [2809](https://github.com/ava-labs/avalanchego/pull/2809) |
+| avalanchego  | [v1.11.0](https://github.com/ava-labs/avalanchego/releases/tag/v1.11.0) | [v1.11.0adJ74](https://github.com/vtamara/avalanchego/tree/v1.11.0adJ74) | In some CPUs the dependency `blst` produces segmentation faults | |
 | avalanchego  | [v1.10.11](https://github.com/ava-labs/avalanchego/releases/tag/v1.10.11) | [v1.10.11adJ74](https://github.com/vtamara/avalanchego/tree/v1.10.11adJ74) | In some CPUs the dependency `blst` produces segmentation faults | |
 | avalanche-network-runner  | [v1.7.6](https://github.com/ava-labs/avalanche-network-runner/releases/tag/v1.7.6) | [v1.7.6adJ74](https://github.com/vtamara/avalanche-network-runner/tree/v1.7.6adJ74) | | |
 
