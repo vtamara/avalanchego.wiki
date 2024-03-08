@@ -8,6 +8,7 @@ The main idea for the porting was summarized in this [Pull Request](https://gith
 
 | Repository | Tagged version in original repository | Branch in forked repository (vtamara) | Notes |  PRs |
 |---|---|---|---|---|
+| supranational/blst | [master](https://github.com/supranational/blst) |  | In some computers it produces segmentation faults see [the issue we opened](https://github.com/supranational/blst/issues/206) | |
 | cockroachdb/pebble | [829675f94811](https://github.com/cockroachdb/pebble/tree/829675f94811) | [ava1.11.0.adJ74](https://github.com/vtamara/pebble/tree/ava1.11.0.adJ74/) | Backported OpenBSD support from v1.1.0 | |
 | ava-labs/avalanchego | [master](https://github.com/ava-labs/avalanchego) | [adJ74fpebble](https://github.com/vtamara/avalanchego/tree/adJ74fpebble) | In some CPUs the dependency `blst` produces segmentation faults |   [2809](https://github.com/ava-labs/avalanchego/pull/2809) |
 | ava-labs/avalanchego  | [v1.11.0](https://github.com/ava-labs/avalanchego/releases/tag/v1.11.0) | [v1.11.0adJ74](https://github.com/vtamara/avalanchego/tree/v1.11.0adJ74) | Same as master branch | |
