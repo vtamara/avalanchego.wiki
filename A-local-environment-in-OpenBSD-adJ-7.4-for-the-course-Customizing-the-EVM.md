@@ -1,5 +1,46 @@
 
-https://academy.avax.network/path-player?courseid=customize-evm&unit=64ad5f8933de00ecdf09ecf2Unit
+## A local environment in OpenBSD/adJ 7.4 for the course Customizing the EVM
+
+The course Customizing the EVM available in March 2024 at <https://academy.avax.network/course/customize-evm>  has one section titled `Local Development Environment Setup` with instructions for Mac or Linux, see https://academy.avax.network/path-player?courseid=customize-evm&unit=64acc28c58ec49ae3f0c40f0Unit
+
+We were able to port to OpenBSD/adJ 7.4 the tools of Avalanche presented in that course, we left the ported tools in the following github repositories (forked from ava-labs) in specific branches:
+
+| Original repository | Tagged Version | Forked Repository | Branch implementing version | Notes |  PRs |
+|---|---|---|---|---|
+| avalanchego | [ava-labs/avalanchego](https://github.com/ava-labs/avalanchego) | `master` | [vtamara/avalanchego](https://github.com/vtamara/avalanchego) | PR although in some machines the dependency blst produces segmentation faults |   <https://github.com/ava-labs/avalanchego/pull/2809> |
+
+
+Here we give brief instructions to use OpenBSD/adJ 7.4 as local environment, takin advantage that it already comes with:
+
+* node 18.18.0
+* vim 9.0.1897 instead of VSCode
+
+We will follow the same order of presentation of the mentioned course but skipping the sections about node and VScode.
+
+
+# Install go
+
+OpenBSD/adJ 7.4 by default has go v.1.21 but for avalanche it was better 1.22, we prepared a package (not signed) installable with:
+
+        doas pkg_add doas pkg_add -D unsigned http://adJ.pasosdeJesus.org/pub/AprendiendoDeJesus/7.4-extra/go-1.22.0p0.tgz
+
+# Add Go to PATH and set Environment Variables
+
+Since we use `zsh` (see <https://gitlab.com/pasosdeJesus/adJ/-/tree/main/arboldd/usr/local/share/adJ/archconf?ref_type=heads>), we added the following lines to `~/.zshrc`:
+
+        export GOPATH=$(go env GOPATH)
+        export PATH="${PATH}:${HOME}/bin:${GOPATH}/bin"
+
+        export AVALANCHEGO_EXEC_PATH="${GOPATH}/src/github.com/ava-labs/avalanchego/build/avalanchego"
+        export AVALANCHEGO_PLUGIN_PATH="${GOPATH}/src/github.com/ava-labs/avalanchego/build/plugins
+
+# Installing Avalanche Network Runner
+
+Since there is not binaries for OpenBSD/adJ, we have to build them with the following procedure:
+
+
+
+
 
 ```
 % node -v
