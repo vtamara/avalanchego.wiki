@@ -5,10 +5,11 @@ The course Customizing the EVM available in March 2024 at <https://academy.avax.
 
 We were able to port to OpenBSD/adJ 7.4 the tools of Avalanche presented in that course, we left the ported tools in the following github repositories (forked from ava-labs) in specific branches:
 
-| Tagged version in original repository (ava-labs) | Branch in forked repository (vtamara) | Notes |  PRs |
-|---|---|---|---|
-| [master](https://github.com/ava-labs/avalanchego) | [adJ74fpebble](https://github.com/vtamara/avalanchego/tree/adJ74fpebble) | In some CPUs the dependency `blst` produces segmentation faults |   [2809](https://github.com/ava-labs/avalanchego/pull/2809) |
-| [v1.10.11](https://github.com/ava-labs/avalanchego/releases/tag/v1.10.11) | [v1.10.11adJ74](https://github.com/vtamara/avalanchego/tree/v1.10.11adJ74) | In some CPUs the dependency `blst` produces segmentation faults | |
+| Repository | Tagged version in original repository (ava-labs) | Branch in forked repository (vtamara) | Notes |  PRs |
+|---|---|---|---|---|
+| avalanchego | [master](https://github.com/ava-labs/avalanchego) | [adJ74fpebble](https://github.com/vtamara/avalanchego/tree/adJ74fpebble) | In some CPUs the dependency `blst` produces segmentation faults |   [2809](https://github.com/ava-labs/avalanchego/pull/2809) |
+| avalanchego  | [v1.10.11](https://github.com/ava-labs/avalanchego/releases/tag/v1.10.11) | [v1.10.11adJ74](https://github.com/vtamara/avalanchego/tree/v1.10.11adJ74) | In some CPUs the dependency `blst` produces segmentation faults | |
+| avalanche-network-runner  | [v1.7.6](https://github.com/ava-labs/avalanche-network-runner/releases/tag/v1.7.6) | [v1.7.6adJ74](https://github.com/vtamara/avalanche-network-runner/tree/v1.7.6adJ74) | | |
 
 
 Here we give brief instructions to use OpenBSD/adJ 7.4 as local environment, takin advantage that it already comes with:
