@@ -1,10 +1,10 @@
-The course `Customizing the EVM` available in March 2024 in Avalanche Academy at <https://academy.avax.network/course/customize-evm>  has one section entitled `Local Development Environment Setup` with instructions for Mac and Linux (see https://academy.avax.network/path-player?courseid=customize-evm&unit=64acc28c58ec49ae3f0c40f0Unit ).  We were able to port to OpenBSD/adJ 7.4 the tools required in that course and to adapt the instructions.
+The course `Customizing the EVM` available in March 2024 in Avalanche Academy at <https://academy.avax.network/course/customize-evm>  has one section entitled `Local Development Environment Setup` with instructions for Mac and Linux (see https://academy.avax.network/path-player?courseid=customize-evm&unit=64acc28c58ec49ae3f0c40f0Unit ).  We were able to port to OpenBSD/adJ 7.4 the tools required for that course and to adapt the instructions.
 
 In this article we list the tools ported, present instructions to setup a local environment in OpenBSD/adJ 7.4 and add some notes about using the tools required in that course.
 
 ## 1. Porting tools to OpenBSD/adJ 7.4
 
-The main idea for the porting was summarized in this [Pull Request](https://github.com/ava-labs/avalanchego/pull/2809). Besides that we just replicated versions, improved portability of a couple of bash scripts and replaced modules with ported ones in the file `go.mod`.  The ported tools necessary for this course were:
+The main idea for the porting was summarized in this [Pull Request](https://github.com/ava-labs/avalanchego/pull/2809). Besides that we just replicated versions, improved shebangs of some bash scripts and replaced modules with the ported ones in the file `go.mod`.  The ported tools necessary for this course were:
 
 | Repository | Tagged version in original repository | Branch in forked repository (vtamara) | Notes |  PRs |
 |---|---|---|---|---|
@@ -52,12 +52,13 @@ Since there is not binaries for OpenBSD/adJ, we have to build them with the foll
         cd avalanche-network-runner
         ./scripts/build.sh
 
-This procedure produces `./bin/avalanche-network-runner` that can be installed in `~/bin` with:
+This will produce `./bin/avalanche-network-runner` that you can test and install in `~/bin` with:
 
+        ./bin/avalanche-network-runner --help
         mkdir -p ~/bin/
         cp bin/avalanche-network-runner ~/bin
 
-It can be tested:
+
 
 
 ## Notes about using the tools
