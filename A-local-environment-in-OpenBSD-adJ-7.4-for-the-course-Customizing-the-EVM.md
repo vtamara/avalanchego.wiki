@@ -7,7 +7,7 @@ We were able to port to OpenBSD/adJ 7.4 the tools of Avalanche presented in that
 
 | Original repository | Tagged Version | Forked Repository | Branch implementing version | Notes |  PRs |
 |---|---|---|---|---|---|
-| avalanchego | [ava-labs/avalanchego](https://github.com/ava-labs/avalanchego) | `master` | [vtamara/avalanchego](https://github.com/vtamara/avalanchego) | PR although in some machines the dependency blst produces segmentation faults |   <https://github.com/ava-labs/avalanchego/pull/2809> |
+| avalanchego | [ava-labs/avalanchego](https://github.com/ava-labs/avalanchego) | `master` | [vtamara/avalanchego](https://github.com/vtamara/avalanchego) | PR although in some machines the dependency blst produces segmentation faults |   [2809](https://github.com/ava-labs/avalanchego/pull/2809) |
 
 
 Here we give brief instructions to use OpenBSD/adJ 7.4 as local environment, takin advantage that it already comes with:
