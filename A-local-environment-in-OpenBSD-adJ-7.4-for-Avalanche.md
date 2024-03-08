@@ -46,7 +46,7 @@ Since we recommend `zsh` with some configuration scripts (see <https://gitlab.co
 
 ### 2.3 Installing Avalanche Network Runner
 
-Since there is not binaries for OpenBSD/adJ, we have to build them with the following procedure:
+Since there are not binaries for OpenBSD/adJ, we have to build them with the following procedure:
 
         mkdir -p ~/comp/go
         cd ~/comp/go
@@ -59,7 +59,6 @@ This will produce `./bin/avalanche-network-runner` that you can test and install
         ./bin/avalanche-network-runner --help
         mkdir -p ~/bin/
         cp bin/avalanche-network-runner ~/bin
-
 
 
 
