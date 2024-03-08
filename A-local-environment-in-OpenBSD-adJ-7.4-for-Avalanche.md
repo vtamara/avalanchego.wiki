@@ -84,6 +84,9 @@ Fork the repository <https://github.com/ava-labs/precompile-evm>
         git checkout avalancheacademystartadJ74
         cd contracts
         yarn install
+        cd ..
+        ./scripts/build.sh
+
 
 
 ## Notes about using the tools
