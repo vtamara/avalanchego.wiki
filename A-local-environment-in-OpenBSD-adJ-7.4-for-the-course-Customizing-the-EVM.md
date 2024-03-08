@@ -7,8 +7,6 @@ We were able to port to OpenBSD/adJ 7.4 the tools of Avalanche presented in that
 
 | Original repository | Tagged Version | Forked Repository | Branch implementing version | Notes |  PRs |
 |---|---|---|---|---|---|
-|x|x|x|x|x|x|
-
 | avalanchego | [ava-labs/avalanchego](https://github.com/ava-labs/avalanchego) | `master` | [vtamara/avalanchego](https://github.com/vtamara/avalanchego) | PR although in some machines the dependency blst produces segmentation faults |   <https://github.com/ava-labs/avalanchego/pull/2809> |
 
 
