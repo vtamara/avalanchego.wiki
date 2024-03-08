@@ -1,4 +1,4 @@
-The course `Customizing the EVM` available in March 2024 in Avalanche Academy at <https://academy.avax.network/course/customize-evm>  has one section titled `Local Development Environment Setup` with instructions for Mac and Linux (see https://academy.avax.network/path-player?courseid=customize-evm&unit=64acc28c58ec49ae3f0c40f0Unit ).  We were able to port to OpenBSD/adJ 7.4 the tools required in that course and to adapt the instructions.
+The course `Customizing the EVM` available in March 2024 in Avalanche Academy at <https://academy.avax.network/course/customize-evm>  has one section entitled `Local Development Environment Setup` with instructions for Mac and Linux (see https://academy.avax.network/path-player?courseid=customize-evm&unit=64acc28c58ec49ae3f0c40f0Unit ).  We were able to port to OpenBSD/adJ 7.4 the tools required in that course and to adapt the instructions.
 
 In this article we list the tools ported, present instructions to setup a local environment in OpenBSD/adJ 7.4 and add some notes about using the tools required in that course.
 
