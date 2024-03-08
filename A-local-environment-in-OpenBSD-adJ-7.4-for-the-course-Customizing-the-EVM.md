@@ -6,8 +6,8 @@ The course Customizing the EVM available in March 2024 at <https://academy.avax.
 We were able to port to OpenBSD/adJ 7.4 the tools of Avalanche presented in that course, we left the ported tools in the following github repositories (forked from ava-labs) in specific branches:
 
 | Original repository | Tagged Version | Forked Repository | Branch implementing version | Notes |  PRs |
-|---|---|---|---|---|
-|x|x|x|x|x|
+|---|---|---|---|---|---|
+|x|x|x|x|x|x|
 
 | avalanchego | [ava-labs/avalanchego](https://github.com/ava-labs/avalanchego) | `master` | [vtamara/avalanchego](https://github.com/vtamara/avalanchego) | PR although in some machines the dependency blst produces segmentation faults |   <https://github.com/ava-labs/avalanchego/pull/2809> |
 
