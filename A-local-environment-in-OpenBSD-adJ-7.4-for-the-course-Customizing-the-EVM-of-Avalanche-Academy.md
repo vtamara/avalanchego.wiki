@@ -30,22 +30,34 @@ We will follow the same order of presentation of the mentioned course but skippi
 
 OpenBSD/adJ 7.4 by default has go v.1.21 but for avalanche it was better 1.22, we prepared a package (not signed) installable with:
 
-        doas pkg_add doas pkg_add -D unsigned http://adJ.pasosdeJesus.org/pub/AprendiendoDeJesus/7.4-extra/go-1.22.0p0.tgz
+        doas pkg_add -D unsigned http://adJ.pasosdeJesus.org/pub/AprendiendoDeJesus/7.4-extra/go-1.22.0p0.tgz
 
-### 2.2 Add Go to PATH and set Environment Variables
+### 2.2 Add Go to `PATH` and set Environment Variables
 
-Since we use `zsh` (see <https://gitlab.com/pasosdeJesus/adJ/-/tree/main/arboldd/usr/local/share/adJ/archconf?ref_type=heads>), we added the following lines to `~/.zshrc`:
+Since we recommend `zsh` with some configuration scripts (see <https://gitlab.com/pasosdeJesus/adJ/-/tree/main/arboldd/usr/local/share/adJ/archconf?ref_type=heads>), we added the following lines to `~/.zshrc`:
 
         export GOPATH=$(go env GOPATH)
         export PATH="${PATH}:${HOME}/bin:${GOPATH}/bin"
 
         export AVALANCHEGO_EXEC_PATH="${GOPATH}/src/github.com/ava-labs/avalanchego/build/avalanchego"
-        export AVALANCHEGO_PLUGIN_PATH="${GOPATH}/src/github.com/ava-labs/avalanchego/build/plugins
+        export AVALANCHEGO_PLUGIN_PATH="${GOPATH}/src/github.com/ava-labs/avalanchego/build/plugins"
 
 ### 2.3 Installing Avalanche Network Runner
 
 Since there is not binaries for OpenBSD/adJ, we have to build them with the following procedure:
 
+        mkdir -p comp/go
+        cd comp/go
+        git clone -b v1.7.6adJ74 git@github.com:vtamara/avalanche-network-runner
+        cd avalanche-network-runner
+        ./scripts/build.sh
+
+This procedure produces `./bin/avalanche-network-runner` that can be installed in `~/bin` with:
+
+        mkdir -p ~/bin/
+        cp bin/avalanche-network-runner ~/bin
+
+It can be tested:
 
 
 ## Notes about using the tools
