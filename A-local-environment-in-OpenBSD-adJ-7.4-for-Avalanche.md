@@ -15,6 +15,7 @@ The main idea for the porting was summarized in this [Pull Request](https://gith
 | ava-labs/avalanchego  | [v1.10.11](https://github.com/ava-labs/avalanchego/releases/tag/v1.10.11) | [v1.10.11adJ74](https://github.com/vtamara/avalanchego/tree/v1.10.11adJ74) | Same as master branch | |
 | ava-labs/avalanche-network-runner  | [v1.7.6](https://github.com/ava-labs/avalanche-network-runner/releases/tag/v1.7.6) | [v1.7.6adJ74](https://github.com/vtamara/avalanche-network-runner/tree/v1.7.6adJ74) | In some CPUs the dependency `blst` produces segmentation faults | [707](https://github.com/ava-labs/avalanche-network-runner/pull/707)|
 | ava-labs/coreth | [v0.13.0-rc.0](https://github.com/ava-labs/coreth/releases/tag/v0.13.0-rc.0) | [v0.13.0rc.0adJ74](https://github.com/vtamara/coreth/tree/v0.13.0rc.0adJ74) | | [510](https://github.com/ava-labs/coreth/pull/510) |
+| ava-labs/precompile-evm | [avalanche-academy-start](https://github.com/ava-labs/precompile-evm/tree/avalanche-academy-start) | [avalancheacademystartadJ74](https://github.com/vtamara/subnet-evm/tree/avalancheacademystartadJ74) | | |
 | ava-labs/subnet-evm | [v0.5.6](https://github.com/ava-labs/subnt-evm/releases/tag/v0.5.6) | [v0.5.6adJ74](https://github.com/vtamara/subnet-evm/tree/v0.5.6adJ74) | | [1119](https://github.com/ava-labs/subnet-evm/pull/1119) |
 
 
@@ -28,13 +29,13 @@ adJ 7.4 already comes with the following tools:
 We will follow the same order of presentation of the mentioned course but skipping the sections about node and VScode.
 
 
-### 2.1 Install go
+### 2.1 Install `go`
 
 OpenBSD/adJ 7.4 by default has go v.1.21 but for avalanche it was better 1.22, we prepared a package (not signed) installable with:
 
         doas pkg_add -D unsigned http://adJ.pasosdeJesus.org/pub/AprendiendoDeJesus/7.4-extra/go-1.22.0p0.tgz
 
-### 2.2 Add Go to `PATH` and set Environment Variables
+### 2.2 Add `go` to `PATH` and set environment variables
 
 Since we recommend `zsh` with some configuration scripts (see <https://gitlab.com/pasosdeJesus/adJ/-/tree/main/arboldd/usr/local/share/adJ/archconf?ref_type=heads>), we added the following lines to `~/.zshrc`:
 
@@ -44,7 +45,7 @@ Since we recommend `zsh` with some configuration scripts (see <https://gitlab.co
         export AVALANCHEGO_EXEC_PATH="${GOPATH}/src/github.com/ava-labs/avalanchego/build/avalanchego"
         export AVALANCHEGO_PLUGIN_PATH="${GOPATH}/src/github.com/ava-labs/avalanchego/build/plugins"
 
-### 2.3 Installing Avalanche Network Runner
+### 2.3 Install Avalanche Network Runner
 
 Since there are not binaries for OpenBSD/adJ, we have to build them with the following procedure:
 
@@ -60,6 +61,29 @@ This will produce `./bin/avalanche-network-runner` that you can test and install
         mkdir -p ~/bin/
         cp bin/avalanche-network-runner ~/bin
 
+
+### 2.4 Install avalanchego
+
+        mkdir ~/go
+        git clone -bv1.10.11adJ74 https://github.com/ava-labs/avalanchego.git $GOPATH/src/github.com/ava-labs/avalanchego
+        cd $GOPATH/src/github.com/ava-labs/avalanchego
+        ./scripts/build.sh
+        ./build/avalanchego --help
+
+
+### 2.5 Cloning you evm-precompile repository
+
+Install yarn with
+
+        doas npm install -g yarn
+
+Fork the repository <https://github.com/ava-labs/precompile-evm>
+
+        git clone <Link_to_your_fork> $GOPATH/src/github.com/ava-labs/precompile-evm
+        cd $GOPATH/src/github.com/ava-labs/precompile-evm
+        git checkout avalancheacademystartadJ74
+        cd contracts
+        yarn install
 
 
 ## Notes about using the tools
