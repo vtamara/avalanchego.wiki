@@ -1,10 +1,15 @@
 The course `Customizing the EVM` available in March 2024 in Avalanche Academy at <https://academy.avax.network/course/customize-evm>  has one section entitled `Local Development Environment Setup` with instructions for Mac and Linux (see https://academy.avax.network/path-player?courseid=customize-evm&unit=64acc28c58ec49ae3f0c40f0Unit ).  We were able to port to OpenBSD/adJ 7.4 the tools required for that course and to adapt the instructions.
 
-In this article we list the tools ported, present instructions to setup a local environment in OpenBSD/adJ 7.4 and add some notes about using the tools required in that course.
+In this article we list the tools ported and their requirements, present instructions to setup a local environment in OpenBSD/adJ 7.4 and add some notes about using the tools required in that course.
 
 ## 1. Porting tools to OpenBSD/adJ 7.4
 
-The main idea for the porting was summarized in this [Pull Request](https://github.com/ava-labs/avalanchego/pull/2809). Besides that we just replicated versions, improved shebangs of some bash scripts and replaced modules with the ported ones in the file `go.mod`.  The ported tools necessary for this course were:
+The main idea for the porting was summarized in this [Pull Request](https://github.com/ava-labs/avalanchego/pull/2809). 
+
+Note that due to a problem with the dependency supranational/blst we have been able to run fully all the tools only in computers with processors 
+Besides that we just replicated versions, improved shebangs of some bash scripts and replaced modules with the ported ones in the file `go.mod`. 
+
+ The ported tools necessary for this course were:
 
 | Repository | Tagged version in original repository | Branch in forked repository (vtamara) | Notes |  PRs |
 |---|---|---|---|---|
@@ -87,6 +92,14 @@ Fork the repository <https://github.com/ava-labs/precompile-evm>
         cd ..
         ./scripts/build.sh
 
+Check the file produced with:
+
+        ls $GOPATH/src/github.com/ava-labs/avalanchego/build/plugins/
+
+You can try the binary with the option -v, something like:
+
+        % $GOPATH/src/github.com/ava-labs/avalanchego/build/plugins/srEXiWaHuhNyGwPUi444Tu47ZEDwxTXrbQiuD7FmgSAQ6X7Dy --version
+        Precompile-EVM/v0.1.4 Subnet-EVM/v0.5.6 [AvalancheGo=v1.10.11, rpcchainvm=28]
 
 
 ## Notes about using the tools
