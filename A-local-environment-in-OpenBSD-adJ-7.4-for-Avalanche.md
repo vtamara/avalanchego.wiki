@@ -49,6 +49,10 @@ Since we recommend `zsh` with some configuration scripts (see <https://gitlab.co
         export AVALANCHEGO_EXEC_PATH="${GOPATH}/src/github.com/ava-labs/avalanchego/build/avalanchego"
         export AVALANCHEGO_PLUGIN_PATH="${GOPATH}/src/github.com/ava-labs/avalanchego/build/plugins"
 
+Restart the terminal or run
+
+        . ~/.zshrc
+
 ### 2.3 Install Avalanche Network Runner
 
 Since there are not binaries for OpenBSD/adJ, we have to build them with the following procedure:
