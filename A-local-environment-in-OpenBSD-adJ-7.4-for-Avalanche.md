@@ -107,3 +107,13 @@ I took a long time for us to realize that the exercises of the course need to be
 
         cd $GOPATH/src/github.com/ava-labs/precompile-evm
 
+I was able to use Metamask to do exercises of this course.
+I prefer Metamaks over Core because:
+* The soures of Core are closed while Metamask sources are open
+* Core requires WASM and running it some time ago, I experienced that it was requiring a lot of CPU while I as not using it.
+
+Remix requires WASM, in OpenBSD/adJ chrome has WASM disabled by default to be able to run remix it is require to start it with:
+
+        ENABLE_WASM=1 chrome --enable-wasm
+
+However when WASM is enabled with my graphic card it some gaphics and icons of remix are no presented (and in other websites), maybe it has to do with acceleration support.
