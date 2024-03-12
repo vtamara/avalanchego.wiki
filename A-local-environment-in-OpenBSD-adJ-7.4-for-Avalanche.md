@@ -19,7 +19,7 @@ The ported tools necessary for this course were:
 | ava-labs/avalanchego  | [v1.10.11](https://github.com/ava-labs/avalanchego/releases/tag/v1.10.11) | [v1.10.11adJ74](https://github.com/vtamara/avalanchego/tree/v1.10.11adJ74) | Same as master branch | |
 | ava-labs/avalanche-network-runner  | [v1.7.6](https://github.com/ava-labs/avalanche-network-runner/releases/tag/v1.7.6) | [v1.7.6adJ74](https://github.com/vtamara/avalanche-network-runner/tree/v1.7.6adJ74) | In some CPUs the dependency `blst` produces segmentation faults | [707](https://github.com/ava-labs/avalanche-network-runner/pull/707)|
 | ava-labs/coreth | [v0.13.0-rc.0](https://github.com/ava-labs/coreth/releases/tag/v0.13.0-rc.0) | [v0.13.0rc.0adJ74](https://github.com/vtamara/coreth/tree/v0.13.0rc.0adJ74) | | [510](https://github.com/ava-labs/coreth/pull/510) |
-| ava-labs/coreth | [v0.12.5-rc.6](https://github.com/ava-labs/coreth/releases/tag/v0.12.5-rc.6) | [v0.12.5rc.6adJ74](https://github.com/vtamara/coreth/tree/v0.12.5rc.6adJ74) | | see previous |
+| ava-labs/coreth | [v0.12.5-rc.6](https://github.com/ava-labs/coreth/releases/tag/v0.12.5-rc.6) | [v0.12.5rc.5adJ74](https://github.com/vtamara/coreth/tree/v0.12.5rc.5adJ74) | | see previous |
 | ava-labs/precompile-evm | [avalanche-academy-start](https://github.com/ava-labs/precompile-evm/tree/avalanche-academy-start) | [avalancheacademystartadJ74](https://github.com/vtamara/subnet-evm/tree/avalancheacademystartadJ74) | | |
 | ava-labs/subnet-evm | [v0.5.6](https://github.com/ava-labs/subnt-evm/releases/tag/v0.5.6) | [v0.5.6adJ74](https://github.com/vtamara/subnet-evm/tree/v0.5.6adJ74) | | [1119](https://github.com/ava-labs/subnet-evm/pull/1119) |
 
