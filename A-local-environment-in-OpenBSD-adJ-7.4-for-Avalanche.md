@@ -6,8 +6,6 @@ In this article we list the tools ported and their requirements, present instruc
 
 The main idea for the porting was summarized in this [Pull Request](https://github.com/ava-labs/avalanchego/pull/2809). Besides that we just replicated versions, improved shebangs of some bash scripts and replaced modules with the ported ones in the file `go.mod`. 
 
-Due to an issue with the dependency `supranational/blst` we have been able to run fully all the Avalanche tools only in computers with processors AMD Ryzen 5, see details at <https://github.com/supranational/blst/issues/206>
-
 The ported tools necessary for this course were:
 
 | Repository | Tagged version in original repository | Branch in forked repository | Notes |  PRs |
@@ -123,8 +121,10 @@ Then run
 
         doas cap_mkdb /etc/login.conf
 
-Edit 
-Then restart you window manager or the computer.
+Then restart your session (ssh if it is remote or window manager if it is local) and run:
+
+       ulimit -n 32768
+
 
 ## 3. Notes about using the tools for the exercises of the course
 
