@@ -109,7 +109,13 @@ It could produce something like:
 
         failed to set fd limit correctly due to: error fd-limit: (32768) greater than max: (15000)
 
-In such case edit /etc/login.conf and increase in the class `staff` (or in the one you use) limit of open files:
+In such case edit `/etc/sysctl.conf` to increase hard limit of file descriptors:
+
+      kern.maxfiles=32768
+
+After restart or run `doas sysctl -w kern.maxfiles=32768`
+
+Then edit `/etc/login.conf` and increase in the class `staff` (or in the one you use) the limit of open files:
 
         :openfiles-max=32678:\
 
@@ -117,6 +123,7 @@ Then run
 
         doas cap_mkdb /etc/login.conf
 
+Edit 
 Then restart you window manager or the computer.
 
 ## 3. Notes about using the tools for the exercises of the course
