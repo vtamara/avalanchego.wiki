@@ -151,6 +151,12 @@ avalanche-network-runner control start \
   --blockchain-specs '[{"vm_name": "subnetevm", "genesis": "./.devcontainer/genesis-example.json"}]'
 ```
 
+And to check the RPC ports with:
+```
+avalanche-network-runner control list-rpcs
+```
+
+
 I was able to use Metamask to do exercises of this course.
 I prefer Metamaks over Core because:
 * The soures of Core are closed while Metamask sources are open
