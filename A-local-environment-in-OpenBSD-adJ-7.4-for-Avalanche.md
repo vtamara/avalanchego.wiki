@@ -100,7 +100,7 @@ Check the file produced with:
 
 You can try the binary with the option -v, something like:
 
-        % $GOPATH/src/github.com/ava-labs/avalanchego/build/plugins/srEXiWaHuhNyGwPUi444Tu47ZEDwxTXrbQiuD7FmgSAQ6X7Dy --version
+        % $GOPATH/src/github.com/ava-labs/avalanchego/build/plugins/srEXiWaHuhNyGwPUi444Tu47ZEDwxTWrbQiuD7FmgSAQ6X7Dy --version
         Precompile-EVM/v0.1.4 Subnet-EVM/v0.5.6 [AvalancheGo=v1.10.11, rpcchainvm=28]
 
 It could produce something like:
