@@ -160,7 +160,7 @@ avalanche-network-runner control list-rpcs
 I was able to use Metamask to do exercises of this course.
 I prefer Metamaks over Core because:
 * The soures of Core are closed while Metamask sources are open
-* Core requires WASM and running it some time ago, I experienced that it was requiring a lot of CPU while I as not using it.
+* Core requires WASM and running it some time ago, I experienced that it was requiring a lot of CPU while I was not using it.
 
 Remix requires WASM, in OpenBSD/adJ chrome has WASM disabled by default to be able to run remix it is require to start it with:
 
