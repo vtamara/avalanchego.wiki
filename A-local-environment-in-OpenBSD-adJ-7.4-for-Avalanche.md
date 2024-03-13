@@ -80,13 +80,13 @@ This will produce `./bin/avalanche-network-runner` that you can test and install
         ./build/avalanchego --help
 
 
-### 2.5 Cloning you evm-precompile repository
+### 2.5 Cloning your fork of `evm-precompile` repository
 
 Install yarn with
 
         doas npm install -g yarn
 
-Fork the repository <https://github.com/ava-labs/precompile-evm>
+Fork the repository <https://github.com/vtamara/precompile-evm>
 
         git clone <Link_to_your_fork> $GOPATH/src/github.com/ava-labs/precompile-evm
         cd $GOPATH/src/github.com/ava-labs/precompile-evm
@@ -105,6 +105,19 @@ You can try the binary with the option -v, something like:
         % $GOPATH/src/github.com/ava-labs/avalanchego/build/plugins/srEXiWaHuhNyGwPUi444Tu47ZEDwxTXrbQiuD7FmgSAQ6X7Dy --version
         Precompile-EVM/v0.1.4 Subnet-EVM/v0.5.6 [AvalancheGo=v1.10.11, rpcchainvm=28]
 
+It could produce something like:
+
+        failed to set fd limit correctly due to: error fd-limit: (32768) greater than max: (15000)
+
+In such case edit /etc/login.conf and increase in the class `staff` (or in the one you use) limit of open files:
+
+        :openfiles-max=32678:\
+
+Then run 
+
+        doas cap_mkdb /etc/login.conf
+
+Then restart you window manager or the computer.
 
 ## 3. Notes about using the tools for the exercises of the course
 
