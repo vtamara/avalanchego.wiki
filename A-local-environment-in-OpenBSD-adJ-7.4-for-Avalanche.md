@@ -10,9 +10,9 @@ Due to an issue with the dependency `supranational/blst` we have been able to ru
 
 The ported tools necessary for this course were:
 
-| Repository | Tagged version in original repository | Branch in forked repository (vtamara) | Notes |  PRs |
+| Repository | Tagged version in original repository | Branch in forked repository | Notes |  PRs |
 |---|---|---|---|---|
-| supranational/blst | [master](https://github.com/supranational/blst) | [dot-asm/blst branch sha256-rodata](https://github.com/dot-asm/blst/tree/sha256-rodata) fix proposed by author of `blst` | Withouth the fix in some computers `blst` produces segmentation faults see [the issue we opened](https://github.com/supranational/blst/issues/206) | |
+| supranational/blst | [master](https://github.com/supranational/blst) | [sha256-rodat in dot-asm/blst](https://github.com/dot-asm/blst/tree/sha256-rodata) fix proposed by author of `blst` | Withouth the fix in some computers `blst` produces segmentation faults see [the issue we opened](https://github.com/supranational/blst/issues/206) | Proposed by author of `blst` |
 | cockroachdb/pebble | [829675f94811](https://github.com/cockroachdb/pebble/tree/829675f94811) | [ava1.11.0.adJ74](https://github.com/vtamara/pebble/tree/ava1.11.0.adJ74/) | Backported OpenBSD support from v1.1.0 | |
 | ava-labs/avalanchego | [master](https://github.com/ava-labs/avalanchego) | [adJ74fpebble](https://github.com/vtamara/avalanchego/tree/adJ74fpebble) | In some CPUs the dependency `blst` produces segmentation faults |   [2809](https://github.com/ava-labs/avalanchego/pull/2809) |
 | ava-labs/avalanchego  | [v1.11.0](https://github.com/ava-labs/avalanchego/releases/tag/v1.11.0) | [v1.11.0adJ74](https://github.com/vtamara/avalanchego/tree/v1.11.0adJ74) | Same as master branch | |
