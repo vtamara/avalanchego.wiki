@@ -129,9 +129,27 @@ Then restart your session (ssh if it is remote or window manager if it is local)
 ## 3. Notes about using the tools for the exercises of the course
 
 Ti took a long time for me to realize that the exercises of the course need to be donde from the directory `$GOPATH/src/github.com/ava-labs/precompile-evm`  start with:
+```
+cd $GOPATH/src/github.com/ava-labs/precompile-evm
+```
+From that directory the most used command is:
+```
+avalanche-network-runner server \
+  --log-level debug \
+  --port=":8080" \
+  --grpc-gateway-port=":8081"
+```
 
-        cd $GOPATH/src/github.com/ava-labs/precompile-evm
+From a different terminal and from the same directory it is possible to start a new subnet using a genesis block located at for example at 
+`./.devcontainer/genesis-example.json` with:
 
+```
+avalanche-network-runner control start \
+  --log-level debug \
+  --endpoint="0.0.0.0:8080" \
+  --number-of-nodes=5 \
+  --blockchain-specs '[{"vm_name": "subnetevm", "genesis": "./.devcontainer/genesis-example.json"}]'
+```
 
 I was able to use Metamask to do exercises of this course.
 I prefer Metamaks over Core because:
