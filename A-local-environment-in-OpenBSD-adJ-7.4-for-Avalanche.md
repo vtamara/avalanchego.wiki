@@ -128,9 +128,10 @@ Then restart your session (ssh if it is remote or window manager if it is local)
 
 ## 3. Notes about using the tools for the exercises of the course
 
-I took a long time for us to realize that the exercises of the course need to be donde from the directory `$GOPATH/src/github.com/ava-labs/precompile-evm`  start with:
+Ti took a long time for me to realize that the exercises of the course need to be donde from the directory `$GOPATH/src/github.com/ava-labs/precompile-evm`  start with:
 
         cd $GOPATH/src/github.com/ava-labs/precompile-evm
+
 
 I was able to use Metamask to do exercises of this course.
 I prefer Metamaks over Core because:
