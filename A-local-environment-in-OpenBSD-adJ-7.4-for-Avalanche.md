@@ -130,10 +130,11 @@ Finally restart your session (ssh if it is remote or window manager if it is loc
 
 ## 3. Notes about using the tools for the exercises of the course
 
-Ti took a long time for me to realize that the exercises of the course need to be donde from the directory `$GOPATH/src/github.com/ava-labs/precompile-evm`  start with:
+It took a long time for me to realize that the exercises of the course need to be donde from the directory `$GOPATH/src/github.com/ava-labs/precompile-evm`  start with:
 ```
 cd $GOPATH/src/github.com/ava-labs/precompile-evm
 ```
+
 From that directory the most used command is:
 ```
 avalanche-network-runner server \
@@ -142,7 +143,7 @@ avalanche-network-runner server \
   --grpc-gateway-port=":8081"
 ```
 
-From a different terminal and from the same directory it is possible to start a new subnet using a genesis block located at for example at 
+From a different terminal and from the same directory it is possible to start a new subnet using a genesis block located for example at 
 `./.devcontainer/genesis-example.json` with:
 
 ```
@@ -164,4 +165,4 @@ I prefer Metamaks over Core because:
 * The soures of Core are closed while Metamask sources are open
 * Core requires WASM and running it some time ago, I experienced that it was requiring a lot of CPU while I was not using it.
 
-To use remix it was better to use firefox with its extension for Metamask since remix uses WASM  (In OpenBSD/adJ chrome has WASM disabled by default, it is possible to enable it with `ENABLE_WASM=1 chrome --enable-wasm` but in my case some gaphics and icons of webpages are not presented).
+To use https://remix.ethereum.org it is better to use firefox with its extension for Metamask since remix uses WASM  (In OpenBSD/adJ WASM is disable by default in chrome, it is possible to enable it with `ENABLE_WASM=1 chrome --enable-wasm` but in my case some gaphics and icons of webpages are not presented after enabling WASM).
