@@ -183,10 +183,10 @@ The steps to create a precompile
    | `config.go` | Configuration of the precompile including custom verifications |
    | `config_test.go` | Tests to configuration |
    | `contract.abi` | Copy of `./contracts/abis/ICounter.abi` |
+   | `contract.go` | Implement here the functionality of the precompiled contract |
+   | `contract_test.go | Tests to `contract.go` |
+   | `module.go` | `ConfigKey` and the address where the contract will be |
 
-     contract.go
-     contract_test.go
-     module.go
 ### 3.2 About wallet and remix
 
 I was able to use Metamask to do exercises of this course.
