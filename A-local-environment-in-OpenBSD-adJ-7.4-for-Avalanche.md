@@ -135,6 +135,8 @@ It took a long time for me to realize that the exercises of the course need to b
 cd $GOPATH/src/github.com/ava-labs/precompile-evm
 ```
 
+### 3.1 Common commands with precompiles
+
 From that directory the most used command is:
 ```
 avalanche-network-runner server \
@@ -159,6 +161,12 @@ And to check the RPC ports with:
 avalanche-network-runner control list-rpcs
 ```
 
+Once you have a precompile ABI you can generate the precompile with:
+```
+./scripts/generate_precompile.sh --abi ./contracts/abis/ICounter.abi --type Counter --pkg counter --out ./counter
+```
+
+### 3.2 About wallet and remix
 
 I was able to use Metamask to do exercises of this course.
 I prefer Metamaks over Core because:
