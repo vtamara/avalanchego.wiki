@@ -161,11 +161,32 @@ And to check the RPC ports with:
 avalanche-network-runner control list-rpcs
 ```
 
-Once you have a precompile ABI you can generate the precompile with:
+The steps to create a precompile
+
+1. Create a solidity interface with you editor in `contracts/contracts/interfaces/`
+2. Generate the ABI for the interface and rename it (let's say `ICounter.sol`) with 
+
+        cd contracts
+        npx solc@latest --abi ./contracts/interfaces/ICounter.sol -o ./abis --base-path . --include-path ./node_modules
+        mv ./abis/contracts_interfaces_ICounter_sol_ICounter.abi ./abis/ICounter.abi
+
+   The ABI will be a JSON file at `./contracts/abis/ICounter.abi`
+3. Generate the template of the source code of the precompile with:
 ```
 ./scripts/generate_precompile.sh --abi ./contracts/abis/ICounter.abi --type Counter --pkg counter --out ./counter
 ```
+   The initial files will be: 
 
+   | File | Contents |
+   |---|---|
+   | `README.md` | Instructions |
+   | `config.go` | Configuration of the precompile including custom verifications |
+   | `config_test.go` | Tests to configuration |
+   | `contract.abi` | Copy of `./contracts/abis/ICounter.abi` |
+
+     contract.go
+     contract_test.go
+     module.go
 ### 3.2 About wallet and remix
 
 I was able to use Metamask to do exercises of this course.
