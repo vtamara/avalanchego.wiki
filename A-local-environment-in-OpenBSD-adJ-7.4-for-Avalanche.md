@@ -180,7 +180,7 @@ The steps to create a precompile
    | File | Contents |
    |---|---|
    | `README.md` | Instructions |
-   | `config.go` | Configuration of the precompile including custom verifications |
+   | `config.go` | Configuration of the precompile during its first activation and custom verifications |
    | `config_test.go` | Tests to configuration |
    | `contract.abi` | Copy of `./contracts/abis/ICounter.abi` |
    | `contract.go` | Implement here the functionality of the precompiled contract |
