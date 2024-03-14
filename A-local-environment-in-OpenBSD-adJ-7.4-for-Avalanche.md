@@ -103,17 +103,19 @@ You can try the binary with the option -v, something like:
         % $GOPATH/src/github.com/ava-labs/avalanchego/build/plugins/srEXiWaHuhNyGwPUi444Tu47ZEDwxTWrbQiuD7FmgSAQ6X7Dy --version
         Precompile-EVM/v0.1.4 Subnet-EVM/v0.5.6 [AvalancheGo=v1.10.11, rpcchainvm=28]
 
-It could produce something like:
+#### 2.5.1 Increase number of file descriptors
+
+If running the generated plugin produces an error like:
 
         failed to set fd limit correctly due to: error fd-limit: (32768) greater than max: (15000)
 
-In such case edit `/etc/sysctl.conf` to increase hard limit of file descriptors:
+Edit `/etc/sysctl.conf` to increase hard limit of file descriptors:
 
       kern.maxfiles=32768
 
-After restart or run `doas sysctl -w kern.maxfiles=32768`
+After that restart or run `doas sysctl -w kern.maxfiles=32768`
 
-Then edit `/etc/login.conf` and increase in the class `staff` (or in the one you use) the limit of open files:
+Then edit `/etc/login.conf` and increase in the class `staff` (or in the one you use) the limit of files descriptors:
 
         :openfiles-max=32678:\
 
@@ -121,7 +123,7 @@ Then run
 
         doas cap_mkdb /etc/login.conf
 
-Then restart your session (ssh if it is remote or window manager if it is local) and run:
+Finally restart your session (ssh if it is remote or window manager if it is local) and run:
 
        ulimit -n 32768
 
