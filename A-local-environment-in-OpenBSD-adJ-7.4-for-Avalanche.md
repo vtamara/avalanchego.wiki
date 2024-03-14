@@ -167,6 +167,6 @@ I prefer Metamaks over Core because:
 
 To use https://remix.ethereum.org it is better to use firefox with its extension for Metamask since remix uses WASM  (In OpenBSD/adJ WASM is disable by default in chrome, it is possible to enable it with `ENABLE_WASM=1 chrome --enable-wasm` but in my case some gaphics and icons of webpages are not presented after enabling WASM).
 
-## 4. Donations accepted
+## 4. Help with your donation
 
 To support the porting and the creation of content like this please donate to my AVAX address: 0x2e2c4ac19c93d0984840cdd8e7f77500e2ef978e
