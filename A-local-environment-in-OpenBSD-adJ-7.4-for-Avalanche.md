@@ -20,7 +20,7 @@ The ported tools necessary for this course were:
 | ava-labs/avalanche-network-runner  | [v1.7.6](https://github.com/ava-labs/avalanche-network-runner/releases/tag/v1.7.6) | [v1.7.6adJ74](https://github.com/vtamara/avalanche-network-runner/tree/v1.7.6adJ74) |  | [707](https://github.com/ava-labs/avalanche-network-runner/pull/707)|
 | ava-labs/avalanche-network-runner  | [v1.7.2](https://github.com/ava-labs/avalanche-network-runner/releases/tag/v1.7.2) | [v1.7.2adJ74](https://github.com/vtamara/avalanche-network-runner/tree/v1.7.2adJ74) |  | See previous |
 | ava-labs/subnet-evm | [v0.5.6](https://github.com/ava-labs/subnt-evm/releases/tag/v0.5.6) | [v0.5.6adJ74](https://github.com/vtamara/subnet-evm/tree/v0.5.6adJ74) | | [1119](https://github.com/ava-labs/subnet-evm/pull/1119) |
-| ava-labs/subnet-evm | [v0.6.0-fuji](https://github.com/ava-labs/subnt-evm/releases/tag/v0.6.0-fuji) | [v0.6.0fujiadJ74](https://github.com/vtamara/subnet-evm/tree/v0.6.0fujiadJ74) | | See previous |
+| ava-labs/subnet-evm | [v0.6.0-fuji](https://github.com/vtamara/subnt-evm/releases/tag/v0.6.0-fuji) | [v0.6.0fujiadJ74](https://github.com/vtamara/subnet-evm/tree/v0.6.0fujiadJ74) | | See previous |
 | ava-labs/precompile-evm | [avalanche-academy-start](https://github.com/ava-labs/precompile-evm/tree/avalanche-academy-start) | [avalancheacademystartadJ74](https://github.com/vtamara/subnet-evm/tree/avalancheacademystartadJ74) | | |
 | ava-labs/avalanche-cli | [v1.4.1](https://github.com/ava-labs/avalanche-cli/releases/tag/v1.4.1) | [v1.4.1adJ74](https://github.com/vtamara/avalancha-cli/tree/v1.4.1adJ74) | `scripts/build.sh` requires `ulimit -d 4000000` | [1539](https://github.com/ava-labs/avalanche-cli/pull/1539) |
 
