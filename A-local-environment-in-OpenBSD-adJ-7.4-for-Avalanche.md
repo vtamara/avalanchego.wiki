@@ -140,7 +140,7 @@ cd $GOPATH/src/github.com/ava-labs/precompile-evm
 
 ### 3.1 Common commands with precompiles
 
-From that directory the most used command is:
+From that directory the most used command is to start the server ANR:
 ```
 avalanche-network-runner server \
   --log-level debug \
