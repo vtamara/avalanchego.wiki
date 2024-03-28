@@ -120,7 +120,7 @@ After that restart or run `doas sysctl -w kern.maxfiles=32768`
 
 Then edit `/etc/login.conf` and increase in the class `staff` (or in the one you use) the limit of files descriptors:
 
-        :openfiles-max=32678:\
+        :openfiles-max=32768:\
 
 Then run 
 
