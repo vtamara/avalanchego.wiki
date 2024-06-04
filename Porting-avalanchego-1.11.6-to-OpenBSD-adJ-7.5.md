@@ -23,7 +23,7 @@ git cherry-pick b8cc851325c7225c  # Update blst
 git cherry-pick 07de44d09402c091 # Add storage support for OpenBSD
 ```
 
-We don´t need forked pebble anymore bacause avalanchego updated to a more recent version (of 28.Sep.2023) that supports OpenBSD/adJ: (se file `vfs/disk_usage_openbsd.go` at <https://github.com/ava-labs/avalanchego/commit/944d3db88aabe132f0c2040e0214c8305c477e28>
+We don´t need our forked `pebble` anymore bacause `avalanchego` updated to a more recent version (of 28.Sep.2023) that supports OpenBSD/adJ: (se file `vfs/disk_usage_openbsd.go` at <https://github.com/ava-labs/avalanchego/commit/944d3db88aabe132f0c2040e0214c8305c477e28>
 
 It worked:
 
@@ -31,8 +31,28 @@ It worked:
 ./scripts/build.sh
 ```
 
-
+All the tests passed except:
+```sh
+% ./scripts/build_test.sh
+...
+github.com/ava-labs/avalanchego/snow/snowtest           coverage: 0.0% of statements                                                                    
+# github.com/ava-labs/avalanchego/tests/fixture/tmpnet                                                                                                          
+tests/fixture/tmpnet/node_process.go:118:2: undefined: configureDetachedProcess                                                                                 
+FAIL    github.com/ava-labs/avalanchego/tests/antithesis [build failed]                                                                                         
+FAIL    github.com/ava-labs/avalanchego/tests/antithesis/avalanchego/gencomposeconfig [build failed]                                                            
+FAIL    github.com/ava-labs/avalanchego/tests/antithesis/avalanchego [build failed]                                                                             
+        github.com/ava-labs/avalanchego/tests           coverage: 0.0% of statements                                                                            
+FAIL    github.com/ava-labs/avalanchego/tests/antithesis/xsvm [build failed]                                                                                    
+FAIL    github.com/ava-labs/avalanchego/tests/antithesis/xsvm/gencomposeconfig [build failed]                                                                   
+FAIL    github.com/ava-labs/avalanchego/tests/fixture/e2e [build failed]                                                                                        
+FAIL    github.com/ava-labs/avalanchego/tests/fixture/tmpnet [build failed]                                                                                     
+FAIL    github.com/ava-labs/avalanchego/tests/fixture/tmpnet/cmd [build failed]                                                                                 
+FAIL    github.com/ava-labs/avalanchego/tests/fixture/subnet [build failed]
+...
 ```
+
+
+
 mkdir ~/go
 git clone -bv1.11.6 https://github.com/ava-labs/avalanchego.git avalanchego
 cd $GOPATH/src/github.com/ava-labs/avalanchego
