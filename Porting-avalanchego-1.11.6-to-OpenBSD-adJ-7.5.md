@@ -33,7 +33,7 @@ It worked:
 avalanchego/1.11.6 [database=v1.4.5, rpcchainvm=35, commit=cc1a7ae3492d06382a06123c6a02ca79d85a5424, go=1.22.0]
 ```
 
-All the tests passed except 9:
+Initially all the tests passed except 9:
 ```sh
 % ./scripts/build_test.sh
 ...
@@ -51,4 +51,12 @@ FAIL    github.com/ava-labs/avalanchego/tests/fixture/tmpnet [build failed]
 FAIL    github.com/ava-labs/avalanchego/tests/fixture/tmpnet/cmd [build failed]                                                                                 
 FAIL    github.com/ava-labs/avalanchego/tests/fixture/subnet [build failed]
 ...
-``
+```
+
+We found the problem and fixed as described at https://github.com/ava-labs/avalanchego/issues/2782#issuecomment-2147961801 after that:
+
+```
+%  git cherry-pick 795d35cb9f7  // Fixes tests/fixture/tmpnet/detached_process_default.go
+```
+
+And then all the tests pass
