@@ -14,7 +14,8 @@ Thread model: posix
 InstalledDir: /usr/bin
 ```
 
-En mi bifurcación de avalanchego:
+On my fork of avalanchego (with `master` branch synchronized):
+
 ```sh
 git checkout  944d3db88a # v1.11.6
 git checkout -b v1.11.6adJ
@@ -22,11 +23,14 @@ git cherry-pick b8cc851325c7225c  # Update blst
 git cherry-pick 07de44d09402c091 # Add storage support for OpenBSD
 ```
 
-Notamos que no se requiere pebble bifurcado porque en avalanchego ya se actualizó a una versión un poco más reciente (de 28.Sep.2023) que al parecer ya soporta OpenBSD: https://github.com/ava-labs/avalanchego/commit/944d3db88aabe132f0c2040e0214c8305c477e28
+We don´t need forked pebble anymore bacause avalanchego updated to a more recent version (of 28.Sep.2023) that supports OpenBSD/adJ: (se file `vfs/disk_usage_openbsd.go` at <https://github.com/ava-labs/avalanchego/commit/944d3db88aabe132f0c2040e0214c8305c477e28>
+
+It worked:
 
 ```sh
 ./scripts/build.sh
 ```
+
 
 ```
 mkdir ~/go
