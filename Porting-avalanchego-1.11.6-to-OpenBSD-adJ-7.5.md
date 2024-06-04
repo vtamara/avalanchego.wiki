@@ -88,3 +88,10 @@ Generating vms/platformvm/txs/mock_unsigned_tx.go...
 Generating x/merkledb/mock_db.go...
 SUCCESS
 ```
+
+# Usage from https://github.com/ava-labs/avalanchego/blob/master/CONTRIBUTING.md
+
+After chaging grep with ggrep it worked:
+```
+./scripts/lint.sh
+```
