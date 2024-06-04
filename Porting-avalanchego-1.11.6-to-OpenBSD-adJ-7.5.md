@@ -14,6 +14,8 @@ Thread model: posix
 InstalledDir: /usr/bin
 ```
 
+# Compilation and regression tests 
+
 On my fork of avalanchego (with `master` branch synchronized):
 
 ```sh
@@ -60,3 +62,29 @@ We found the problem and fixed as described at https://github.com/ava-labs/avala
 ```
 
 And then all the tests pass
+
+# Example of usage
+
+
+Connect to mainnet with the following (and stop with Ctrl-C):
+```
+% ./build/avalanchego
+```
+Connect to testnet (fuji) with:
+```
+./build/avalanchego --network-id=fuji
+```
+
+Using protobuf codegen will not work because buf-cli doesn't support OpenBSD/adJ as we reported at https://github.com/bufbuild/buf/issues/3047
+
+But the mock codegen works:
+
+```sh
+% scripts/mock.gen.sh
+...
+Generating vms/platformvm/block/executor/mock_manager.go...
+Generating vms/platformvm/txs/mock_staker_tx.go...
+Generating vms/platformvm/txs/mock_unsigned_tx.go...
+Generating x/merkledb/mock_db.go...
+SUCCESS
+```
