@@ -29,9 +29,11 @@ It worked:
 
 ```sh
 ./scripts/build.sh
+% ./build/avalanchego --version
+avalanchego/1.11.6 [database=v1.4.5, rpcchainvm=35, commit=cc1a7ae3492d06382a06123c6a02ca79d85a5424, go=1.22.0]
 ```
 
-All the tests passed except:
+All the tests passed except 9:
 ```sh
 % ./scripts/build_test.sh
 ...
@@ -49,12 +51,4 @@ FAIL    github.com/ava-labs/avalanchego/tests/fixture/tmpnet [build failed]
 FAIL    github.com/ava-labs/avalanchego/tests/fixture/tmpnet/cmd [build failed]                                                                                 
 FAIL    github.com/ava-labs/avalanchego/tests/fixture/subnet [build failed]
 ...
-```
-
-
-
-mkdir ~/go
-git clone -bv1.11.6 https://github.com/ava-labs/avalanchego.git avalanchego
-cd $GOPATH/src/github.com/ava-labs/avalanchego
-./scripts/build.sh
-./build/avalanchego --help
+``
