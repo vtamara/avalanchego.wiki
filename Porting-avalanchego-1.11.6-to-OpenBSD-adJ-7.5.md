@@ -63,7 +63,7 @@ We found the problem and fixed as described at https://github.com/ava-labs/avala
 
 And then all the tests pass
 
-# Example of usage
+# Example of usage from https://github.com/ava-labs/avalanchego/blob/master/README.md
 
 
 Connect to mainnet with the following (and stop with Ctrl-C):
