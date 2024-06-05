@@ -112,7 +112,24 @@ After chaging `grep` with `ggrep` it worked:
 * adJ 7.4
 * go 1.22.0
 
-It compiles and the regression test pass, however running produces error. At the moment of the error memory usage (seen with htop) is 8.33G, before it was 6.8G.
+It compiles and the regression test pass.
+Initially it didn´t operate for memory. Changes required before running:
+
+```sh
+% ulimit -n 32768
+% ulimit -d 7716864
+% ulimit -m 64355676
+% ulimit -a                                     
+-t: cpu time (seconds)              unlimited
+-f: file size (blocks)              unlimited
+-d: data seg size (kbytes)          7716864
+-s: stack size (kbytes)             4096
+-c: core file size (blocks)         unlimited
+-m: resident set size (kbytes)      14045680
+-l: locked-in-memory size (kbytes)  87381
+-u: processes                       256
+-n: file descriptors                32768
+```
 
 
 
