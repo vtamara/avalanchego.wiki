@@ -1,7 +1,7 @@
 After compiling (as described at <https://github.com/vtamara/avalanchego/wiki/Porting-avalanchego-1.11.6-to-OpenBSD-adJ-7.5>), by running it some messages that it presents are:
 
 ```
-build/avalanchego
+% ./build/avalanchego
     _____               .__                       .__                                                                                                              /  _  \___  _______  |  | _____    ____   ____ |  |__   ____    ,_ o                                                                                        
    /  /_\  \  \/ /\__  \ |  | \__  \  /    \_/ ___\|  |  \_/ __ \   / //\,                                                                                        /    |    \   /  / __ \|  |__/ __ \|   |  \  \___|   Y  \  ___/    \>> |                                                                                      
   \____|__  /\_/  (____  /____(____  /___|  /\___  >___|  /\___  >    \\                                                                                        
@@ -15,10 +15,7 @@ Type": "RSA", "nodePOP": {"publicKey":"0x97...
 [06-05|09:50:54.325] INFO server/server.go:150 API created {"allowedOrigins": ["*"]}                                                                            
 [06-05|09:50:54.325] INFO node/node.go:1243 initializing metrics API                                                                                            
 [06-05|09:50:54.325] INFO server/server.go:236 adding route {"url": "/ext/metrics", "endpoint": ""}                                                             
-[06-05|09:50:54.325] INFO leveldb/db.go:205 creating leveldb {"config": {"blockCacheCapacity":12582912,"blockSize":0,"compactionExpandLimitFactor":0,"compaction
-GPOverlapsFactor":0,"compactionL0Trigger":0,"compactionSourceLimitFactor":0,"compactionTableSize":0,"compactionTableSizeMultiplier":0,"compactionTableSizeMultip
-lierPerLevel":null,"compactionTotalSize":0,"compactionTotalSizeMultiplier":0,"disableSeeksCompaction":true,"openFilesCacheCapacity":1024,"writeBuffer":6291456,"
-filterBitsPerKey":10,"maxManifestFileSize":9223372036854775807,"metricUpdateFrequency":10000000000}}
+[06-05|09:50:54.325] INFO leveldb/db.go:205 creating leveldb {"config": {"blockCacheCapacity":12582912,"blockSize":0,"compactionExpandLimitFactor":0,"compactionGPOverlapsFactor":0,"compactionL0Trigger":0,"compactionSourceLimitFactor":0,"compactionTableSize":0,"compactionTableSizeMultiplier":0,"compactionTableSizeMultiplierPerLevel":null,"compactionTotalSize":0,"compactionTotalSizeMultiplier":0,"disableSeeksCompaction":true,"openFilesCacheCapacity":1024,"writeBuffer":6291456,"filterBitsPerKey":10,"maxManifestFileSize":9223372036854775807,"metricUpdateFrequency":10000000000}}
 [06-05|09:50:54.375] INFO node/node.go:787 initializing database {"genesisHash": "UUvXi6j7QhVvgpbKM89MP5HdrxKm9CaJeHc187TsDNf8nZdLk"}
 [06-05|09:50:54.375] INFO node/node.go:1205 initializing keystore
 [06-05|09:50:54.375] INFO node/node.go:1212 skipping keystore API initialization because it has been disabled
@@ -47,8 +44,7 @@ filterBitsPerKey":10,"maxManifestFileSize":9223372036854775807,"metricUpdateFreq
 [06-05|09:50:54.691] INFO health/worker.go:255 check started passing {"namespace": "health", "name": "diskspace", "tags": ["application"]}
 [06-05|09:50:54.692] INFO health/worker.go:255 check started passing {"namespace": "health", "name": "router", "tags": ["application"]}                         
 [06-05|09:50:54.692] INFO health/worker.go:255 check started passing {"namespace": "health", "name": "database", "tags": ["application"]}
-[06-05|09:50:54.692] INFO chains/manager.go:1045 creating proposervm wrapper {"activationTime": "[09-22|21:00:00.000]", "minPChainHeight": 793005, "minBlockDela
-y": "1s", "numHistoricalBlocks": 0}                                                                                                                             
+[06-05|09:50:54.692] INFO chains/manager.go:1045 creating proposervm wrapper {"activationTime": "[09-22|21:00:00.000]", "minPChainHeight": 793005, "minBlockDelay": "1s", "numHistoricalBlocks": 0}                                                                                                                             
 [06-05|09:50:54.692] INFO <P Chain> platformvm/vm.go:114 using VM execution config {"config": {"network":{"max-validator-set-staleness":60000000000,"target-gossip-size":20480,"push-gossip-percent-stake":0.9,"push-gossip-num-validators":100,"push-gossip-num-peers":0,"push-regossip-num-validators":10,"push-regossip-num-peers":0,"push-gossip-discarded-cache-size":16384,"push-gossip-max-regossip-frequency":30000000000,"push-gossip-frequency":500000000,"pull-gossip-poll-size":1,"pull-gossip-frequency":1500000000,"pull-gossip-throttling-period":10000000000,"pull-gossip-throttling-limit":2,"expected-bloom-filter-elements":8192,"expected-bloom-filter-false-positive-probability":0.01,"max-bloom-filter-false-positive-probability":0.05},"block-cache-size":67108864,"tx-cache-size":134217728,"transformed-subnet-tx-cache-size":4194304,"reward-utxos-cache-size":2048,"chain-cache-size":2048,"chain-db-cache-size":2048,"block-id-cache-size":8192,"fx-owner-cache-size":4194304,"checksums-enabled":false,"mempool-prune-frequency":1800000000000}}                                                                                 
 [06-05|09:50:54.732] INFO <P Chain> platformvm/vm.go:224 initializing last accepted {"blkID": "2FUFPVPxbTpKNn39moGSzsmGroYES4NZRdw3mJgNvMkMiMHJ9e"}             
 [06-05|09:50:54.732] INFO <P Chain> proposervm/vm.go:222 initialized proposervm {"state": "before fork"}  
