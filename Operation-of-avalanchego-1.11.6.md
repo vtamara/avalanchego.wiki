@@ -77,6 +77,7 @@ Emplea 1557 sockets analizandos con:
 ```
 
 | Acción | Socket |
+|---|---|
 | Escucha local | 127.0.0.1:9650 |
 | Escucha todos los puertos | *:9651 | 
 | 1481 conexiones a 1372 servidores usando 110 números de puertos diferentes | e.g  44.202.132.13:9651, 54.159.184.19:31082 |
@@ -84,7 +85,7 @@ Emplea 1557 sockets analizandos con:
 De los 1372 servidores los 5 que reciben más conexiones son:
 
 | Conexiones | IP | Ubicación |
-|---|---|
+|---|---|---|
 | 45 | 54.159.184.19 | USA, Virginia, Amazon |
 | 30 | 35.71.137.143 | USA, Amazon |
 | 18 | 15.204.208.204 | USA, Virginia, OVH SAS |
