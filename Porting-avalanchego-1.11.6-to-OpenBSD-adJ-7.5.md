@@ -1,6 +1,11 @@
 
 On this platform:
+* AMD Ryzen 7 5700G
+* 64 GB en RAM.
+* 1.5T en disco
+
 ```sh
+% 
 % uname -a
 OpenBSD mi.servidor.org 7.5 APRENDIENDODEJESUS.MP#2 amd64
 % go version  
@@ -95,3 +100,5 @@ After chaging `grep` with `ggrep` it worked:
 ```
 ./scripts/lint.sh
 ```
+
+
