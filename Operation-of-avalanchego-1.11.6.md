@@ -70,3 +70,36 @@ Type": "RSA", "nodePOP": {"publicKey":"0x97...
 ...
 
 ```
+
+Emplea 1557 sockets analizandos con:
+```sh
+% fstat | grep avalanchego
+```
+
+| Acción | Socket |
+| Escucha local | 127.0.0.1:9650 |
+| Escucha todos los puertos | *:9651 | 
+| 1481 conexiones a 1372 servidores usando 110 números de puertos diferentes | e.g  44.202.132.13:9651, 54.159.184.19:31082 |
+
+De los 1372 servidores los 5 que reciben más conexiones son:
+
+| Conexiones | IP | Ubicación |
+|---|---|
+| 45 | 54.159.184.19 | USA, Virginia, Amazon |
+| 30 | 35.71.137.143 | USA, Amazon |
+| 18 | 15.204.208.204 | USA, Virginia, OVH SAS |
+|  9 | 15.204.141.59 | USA, Virginia, |OVH SAS |
+| 4 | 93.115.25.165 | Lithuania, UAB Cherry Servers |
+
+Los 5 puertos más usados en esos servidores son:
+
+| Conexiones | Puerto |
+|---|---|
+| 1333 | 9651 |
+| 12 | 9652 |
+| 7 | 9851 |
+| 6 | 29851 |
+| 5 | 19851 |
+
+Concluimos que es un proyecto que correo mayoritariamente en Estados Unidos y tipicamente usa el puerto 9651.
+
