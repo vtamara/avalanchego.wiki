@@ -75,7 +75,7 @@ Connect to testnet (fuji) with:
 ./build/avalanchego --network-id=fuji
 ```
 
-Using protobuf codegen will not work because buf-cli doesn't support OpenBSD/adJ as we reported at https://github.com/bufbuild/buf/issues/3047
+Using protobuf codegen will not work because `buf-cli` doesn't support OpenBSD/adJ as we reported at https://github.com/bufbuild/buf/issues/3047
 
 But the mock codegen works:
 
