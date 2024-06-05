@@ -1,5 +1,7 @@
 
-On this platform:
+# 1. Platform 1
+
+
 * AMD Ryzen 7 5700G
 * 64 GB en RAM.
 * 1.5T en disco
@@ -19,7 +21,7 @@ Thread model: posix
 InstalledDir: /usr/bin
 ```
 
-# Compilation and regression tests 
+## 1.1 Compilation and regression tests 
 
 On my fork of avalanchego (with `master` branch synchronized):
 
@@ -68,7 +70,7 @@ We found the problem and fixed as described at https://github.com/ava-labs/avala
 
 And then all the tests pass
 
-# Example of usage from https://github.com/ava-labs/avalanchego/blob/master/README.md
+## 1.2 Example of usage from https://github.com/ava-labs/avalanchego/blob/master/README.md
 
 
 Connect to mainnet with the following (and stop with Ctrl-C):
@@ -94,11 +96,23 @@ Generating x/merkledb/mock_db.go...
 SUCCESS
 ```
 
-# Usage from https://github.com/ava-labs/avalanchego/blob/master/CONTRIBUTING.md
+## 1.3. Usage from https://github.com/ava-labs/avalanchego/blob/master/CONTRIBUTING.md
 
 After chaging `grep` with `ggrep` it worked:
 ```
 ./scripts/lint.sh
 ```
+
+
+# 2. Platform 2
+
+* AMD Ryzen 5 4600G
+* 16G en RAM
+* 2T en disco
+* adJ 7.4
+* go 1.22.0
+
+It compiles and the regression test pass, however running produces error. At the moment of the error memory usage (seen with htop) is 8.33G, before it was 6.8G.
+
 
 
