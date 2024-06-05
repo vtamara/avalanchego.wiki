@@ -104,3 +104,13 @@ The 5 most used ports on these servers are:
 
 We conclude that Avalanche is a network mainly run in USA and tipically it uses the port 9651.
 
+It will responde to http requests, using a name will produce: invalid host specified
+It has worked with IP and public IP started with:
+
+```sh
+./build/avalanchego --http-host 90.72.133.112
+```
+
+We used the configuration for postman available at.
+
+
