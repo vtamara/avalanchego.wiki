@@ -71,18 +71,18 @@ Type": "RSA", "nodePOP": {"publicKey":"0x97...
 
 ```
 
-Emplea 1557 sockets analizandos con:
+It uses 1557 analized with:
 ```sh
 % fstat | grep avalanchego
 ```
 
-| Acción | Socket |
+| Action | Socket |
 |---|---|
-| Escucha local | 127.0.0.1:9650 |
-| Escucha todos los puertos | *:9651 | 
-| 1481 conexiones a 1372 servidores usando 110 números de puertos diferentes | e.g  44.202.132.13:9651, 54.159.184.19:31082 |
+| Local listening | 127.0.0.1:9650 |
+| Listening in all interfaces | *:9651 | 
+| 1481 connections to 1372 servers using 110 different port numbers | e.g  44.202.132.13:9651, 54.159.184.19:31082 |
 
-De los 1372 servidores los 5 que reciben más conexiones son:
+Out of the 1372 servers the 5 that receive most connections are:
 
 | Conexiones | IP | Ubicación |
 |---|---|---|
@@ -92,9 +92,9 @@ De los 1372 servidores los 5 que reciben más conexiones son:
 |  9 | 15.204.141.59 | USA, Virginia, |OVH SAS |
 | 4 | 93.115.25.165 | Lithuania, UAB Cherry Servers |
 
-Los 5 puertos más usados en esos servidores son:
+The 5 most used ports on these servers are:
 
-| Conexiones | Puerto |
+| Connections | Port |
 |---|---|
 | 1333 | 9651 |
 | 12 | 9652 |
@@ -102,5 +102,5 @@ Los 5 puertos más usados en esos servidores son:
 | 6 | 29851 |
 | 5 | 19851 |
 
-Concluimos que es un proyecto que correo mayoritariamente en Estados Unidos y tipicamente usa el puerto 9651.
+We conclude that Avalanche is a network mainly run in USA and tipically it uses the port 9651.
 
