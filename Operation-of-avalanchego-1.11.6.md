@@ -71,7 +71,7 @@ Type": "RSA", "nodePOP": {"publicKey":"0x97...
 
 ```
 
-It uses 1557 analized with:
+It uses 1557 connections seen with:
 ```sh
 % fstat | grep avalanchego
 ```
