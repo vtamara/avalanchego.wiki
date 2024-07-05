@@ -134,3 +134,12 @@ Initially it didn´t operate for memory. Changes required before running:
 
 
 
+# 2. Platform 3
+
+* Intel Core i5-8265U CPU @ 1.60GHz
+* 16G en RAM
+* 1T en disco
+* adJ 7.5
+* go 1.22.0
+
+It compiles and the regression test pass.
