@@ -142,4 +142,26 @@ Initially it didn´t operate for memory. Changes required before running:
 * adJ 7.5
 * go 1.22.0
 
-It compiles and the regression test pass.
+It compiles and the all the regression test passed with one exception:
+```
+-test.shuffle 1720170454330531226                                                                                                                               
+--- FAIL: TestLookup (0.19s)                                                                                                                                    
+    --- FAIL: TestLookup/localhost (0.19s)                                                                                                                      
+        lookup_test.go:41:                                                                                                                                      
+                Error Trace:    /home/vtamara/comp/go/avalanchego/utils/ips/lookup_test.go:41                                                                   
+                Error:          Not equal:                                                                                                                      
+                                expected: net.IP{0x7f, 0x0, 0x0, 0x1}                                                                                           
+                                actual  : net.IP{0xbe, 0x47, 0x8a, 0x76}                                                                                        
+                                                                                                                                                                
+                                Diff:                                                                                                                           
+                                --- Expected                                                                                                                    
+                                +++ Actual                                                                                                                      
+                                @@ -1,3 +1,3 @@                                                                                                                 
+                                 (net.IP) (len=4) {                                                                                                             
+                                - 00000000  7f 00 00 01                                       |....|                                                            
+                                + 00000000  be 47 8a 76                                       |.G.v|                                                            
+                                 }                                                                                                                              
+                Test:           TestLookup/localhost                            
+FAIL                                    
+coverage: 25.6% of statements
+```
