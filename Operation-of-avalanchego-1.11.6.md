@@ -122,5 +122,17 @@ We used the configuration for postman available at https://github.com/ava-labs/a
 ![image](https://github.com/vtamara/avalanchego/assets/701221/926badc1-ca50-4fce-9fea-604d0b3d19d0)
 
 
+We will copy here the descriptions given there and link the documentation:
+
+* Admin: This API can be used for measuring node health and debugging. [Doc](https://docs.avax.network/reference/avalanchego/admin-api)
+* This API can be used for measuring node health and debugging. [Doc](https://docs.avax.network/reference/avalanchego/api/admin)
+
+
+
+
+This API can be accessed easily with node.js using AvalancheJS:
+https://docs.avax.network/tooling/avalanchejs-overview
+
+
 
 
