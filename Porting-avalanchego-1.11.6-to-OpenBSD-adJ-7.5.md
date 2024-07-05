@@ -10,6 +10,7 @@
 % 
 % uname -a
 OpenBSD mi.servidor.org 7.5 APRENDIENDODEJESUS.MP#2 amd64
+% doas pkg_add go
 % go version  
 go version go1.22.0 openbsd/amd64
 % node --version
