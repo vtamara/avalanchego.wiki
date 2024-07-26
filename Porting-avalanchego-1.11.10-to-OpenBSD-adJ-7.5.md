@@ -50,8 +50,9 @@ All the tests passed
 % ./scripts/build_test.sh
 ```
 
-## 1.2 Example of usage from https://github.com/ava-labs/avalanchego/blob/master/README.md
+## 1.2 Example of usage
 
+Based on https://github.com/ava-labs/avalanchego/blob/master/README.md and https://github.com/vtamara/avalanchego/wiki/Operation-of-avalanchego-1.11.6
 
 Run a node connected to mainnet with the following:
 ```sh
@@ -63,7 +64,7 @@ After some minutes check the health of the node with:
 {"checks":{"C":{"message":{"engine":{"consensus":{},"vm":null},"networking":{"percentConnected":0.991640044577922}},"timestamp":"2024-07-26T13:24:17.871340173-05:00","duration":6301},"P":{"message":{"engine":{"consensus":{},"vm":null},"networking":{"percentConnected":0.991640044577922}},"timestamp":"2024-07-26T13:24:17.871323832-05:00","duration":7705},"X":{"message":{"engine":{"consensus":{},"vm":null},"networking":{"percentConnected":0.991640044577922}},"timestamp":"2024-07-26T13:24:18.456049854-05:00","duration":584720061},"bootstrapped":{"message":["11111111111111111111111111111111LpoYY"],"error":"subnets not bootstrapped","timestamp":"2024-07-26T13:24:17.871335784-05:00","duration":461,"contiguousFailures":3,"timeOfFirstFailure":"2024-07-26T13:23:17.870645679-05:00"},"database":{"timestamp":"2024-07-26T13:24:17.871332137-05:00","duration":2395},"diskspace":{"message":{"availableDiskBytes":143050616832},"timestamp":"2024-07-26T13:24:17.871327388-05:00","duration":2324},"network":{"message":{"connectedPeers":1450,"sendFailRate":0,"timeSinceLastMsgReceived":"871.339081ms","timeSinceLastMsgSent":"871.339081ms"},"timestamp":"2024-07-26T13:24:17.871342367-05:00","duration":5962},"router":{"message":{"longestRunningRequest":"639.482164ms","outstandingRequests":2},"timestamp":"2024-07-26T13:24:17.871334081-05:00","duration":3497}},"healthy":false}
 ```
 
-Stop node with Ctrl-C and connect to testnet (fuji) with:
+Stop the node with Ctrl-C and connect to testnet (fuji) with:
 ```sh
 ./build/avalanchego --network-id=fuji
 ```
