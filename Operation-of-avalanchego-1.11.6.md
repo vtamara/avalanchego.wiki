@@ -124,7 +124,7 @@ We used the configuration for postman available at https://github.com/ava-labs/a
 
 We will copy here the descriptions given there and link the documentation:
 
-* Admin: This API can be used for measuring node health and debugging. [Doc](https://docs.avax.network/reference/avalanchego/admin-api)
+* Admin: This API can be used for measuring node health and debugging. [Doc](https://docs.avax.network/reference/avalanchego/admin-api). alias, aliasChain, getChainAliases, getLoggerLevel, loadVMs, lockProfile, memoryProfile, setLoggerLevel, startCPUProfiler, stopCPUProfiler, 
 * This API can be used for measuring node health and debugging. [Doc](https://docs.avax.network/reference/avalanchego/api/admin)
 
 
