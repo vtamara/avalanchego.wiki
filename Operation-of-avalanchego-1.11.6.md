@@ -132,6 +132,9 @@ Note: Ethereum has its own notion of networkID and chainID. The C-Chain uses 1 a
 * Health: This API can be used for measuring node health. [Doc](https://docs.avax.network/reference/avalanchego/health-api). health
 * Index. This API can be used to query data from AvalancheGo's database. The Index API is only available when node is run with --index-enabled option.  X-Chain Transactions, [Doc](https://docs.avax.network/reference/avalanchego/index-api#x-chain-transactions). X-Chain Vertices (Blocks), [Doc](https://docs.avax.network/reference/avalanchego/index-api#x-chain-blocks). P-Chain Blocks, [Doc](https://docs.avax.network/reference/avalanchego/index-api#p-chain-blocks). C-Chain Blocks, [Doc](https://docs.avax.network/reference/avalanchego/index-api#c-chain-blocks).  Each one has the same methods:
 index.getContainerByID, index.getContainerByIndex. index.getContainerRange, index.getIndex, index.getLastAccepted, index.isAccepted
+* Info. This API can be used to access basic information about the node. [Doc](https://docs.avax.network/reference/avalanchego/info-api). 
+ acps, isBootstrapped, getBlockchainID, getNetworkID, getNetworkName, getNodeID, getNodeIP, getNodeVersion, getTxFee, getVMs, peers, uptime
+*
 * This API can be used for measuring node health and debugging. [Doc](https://docs.avax.network/reference/avalanchego/api/admin)
 
 
