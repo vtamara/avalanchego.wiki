@@ -14,7 +14,7 @@ OpenBSD mi.servidor.org 7.5 APRENDIENDODEJESUS.MP#2 amd64
 % go version  
 go version go1.22.0 openbsd/amd64
 % node --version
-v18.19.1
+v20.15.0
 % clang --version
 OpenBSD clang version 16.0.6
 Target: amd64-unknown-openbsd7.5
@@ -27,63 +27,57 @@ InstalledDir: /usr/bin
 On my fork of avalanchego (with `master` branch synchronized):
 
 ```sh
-git checkout  944d3db88a # v1.11.6
-git checkout -b v1.11.6adJ
-git cherry-pick b8cc851325c7225c  # Update blst 
-git cherry-pick 07de44d09402c091 # Add storage support for OpenBSD
+git checkout 536005c8f17cef3b4c00aa6f1200aad3496907ce # v1.11.10
+git checkout -b v1.11.10adJ
+git cherry-pick b8cc851325c7225c # Update blst 
+git cherry-pick 07de44d09402c091 # Adds storage support for OpenBSD
+git cherry-pick 795d35cb9f78 # Improves test
+git cherry-pick ff5e8587d0c3143d4dc99d7bcfde66a9bb2e95da # Removes -race in tests (not supported in OpenBSD)
+git cherry-pick 507d952e8f4797a61116d59e6a47b33e4ba96644 # Changes grep for ggrep in scripts
 ```
 
-We don´t need our forked `pebble` anymore bacause `avalanchego` updated to a more recent version (of 28.Sep.2023) that supports OpenBSD/adJ: (se file `vfs/disk_usage_openbsd.go` at <https://github.com/ava-labs/avalanchego/commit/944d3db88aabe132f0c2040e0214c8305c477e28>
+We don´t need our previouly forked `pebble` anymore bacause `avalanchego` updated to a more recent version (of 28.Sep.2023) that supports OpenBSD/adJ: (se file `vfs/disk_usage_openbsd.go` at <https://github.com/ava-labs/avalanchego/commit/944d3db88aabe132f0c2040e0214c8305c477e28>
 
 It worked:
 
 ```sh
-./scripts/build.sh
+% ./scripts/build.sh
 % ./build/avalanchego --version
-avalanchego/1.11.6 [database=v1.4.5, rpcchainvm=35, commit=cc1a7ae3492d06382a06123c6a02ca79d85a5424, go=1.22.0]
+avalanchego/1.11.10 [database=v1.4.5, rpcchainvm=36, commit=c91cddbd4532537152da4661ed6abbd6d8a437dc, go=1.22.0]
 ```
 
-Initially all the tests passed except 9:
+All the tests passed
 ```sh
 % ./scripts/build_test.sh
-...
-github.com/ava-labs/avalanchego/snow/snowtest           coverage: 0.0% of statements                                                                    
-# github.com/ava-labs/avalanchego/tests/fixture/tmpnet                                                                                                          
-tests/fixture/tmpnet/node_process.go:118:2: undefined: configureDetachedProcess                                                                                 
-FAIL    github.com/ava-labs/avalanchego/tests/antithesis [build failed]                                                                                         
-FAIL    github.com/ava-labs/avalanchego/tests/antithesis/avalanchego/gencomposeconfig [build failed]                                                            
-FAIL    github.com/ava-labs/avalanchego/tests/antithesis/avalanchego [build failed]                                                                             
-        github.com/ava-labs/avalanchego/tests           coverage: 0.0% of statements                                                                            
-FAIL    github.com/ava-labs/avalanchego/tests/antithesis/xsvm [build failed]                                                                                    
-FAIL    github.com/ava-labs/avalanchego/tests/antithesis/xsvm/gencomposeconfig [build failed]                                                                   
-FAIL    github.com/ava-labs/avalanchego/tests/fixture/e2e [build failed]                                                                                        
-FAIL    github.com/ava-labs/avalanchego/tests/fixture/tmpnet [build failed]                                                                                     
-FAIL    github.com/ava-labs/avalanchego/tests/fixture/tmpnet/cmd [build failed]                                                                                 
-FAIL    github.com/ava-labs/avalanchego/tests/fixture/subnet [build failed]
-...
 ```
-
-We found the problem and fixed as described at https://github.com/ava-labs/avalanchego/issues/2782#issuecomment-2147961801 after that:
-
-```
-%  git cherry-pick 795d35cb9f7  // Fixes tests/fixture/tmpnet/detached_process_default.go
-```
-
-And then all the tests pass
 
 ## 1.2 Example of usage from https://github.com/ava-labs/avalanchego/blob/master/README.md
 
 
-Connect to mainnet with the following (and stop with Ctrl-C):
-```
+Run a node connected to mainnet with the following:
+```sh
 % ./build/avalanchego
 ```
-Connect to testnet (fuji) with:
+After some minutes check the health of the node with:
+```sh 
+% curl localhost:9650/ext/health
+{"checks":{"C":{"message":{"engine":{"consensus":{},"vm":null},"networking":{"percentConnected":0.991640044577922}},"timestamp":"2024-07-26T13:24:17.871340173-05:00","duration":6301},"P":{"message":{"engine":{"consensus":{},"vm":null},"networking":{"percentConnected":0.991640044577922}},"timestamp":"2024-07-26T13:24:17.871323832-05:00","duration":7705},"X":{"message":{"engine":{"consensus":{},"vm":null},"networking":{"percentConnected":0.991640044577922}},"timestamp":"2024-07-26T13:24:18.456049854-05:00","duration":584720061},"bootstrapped":{"message":["11111111111111111111111111111111LpoYY"],"error":"subnets not bootstrapped","timestamp":"2024-07-26T13:24:17.871335784-05:00","duration":461,"contiguousFailures":3,"timeOfFirstFailure":"2024-07-26T13:23:17.870645679-05:00"},"database":{"timestamp":"2024-07-26T13:24:17.871332137-05:00","duration":2395},"diskspace":{"message":{"availableDiskBytes":143050616832},"timestamp":"2024-07-26T13:24:17.871327388-05:00","duration":2324},"network":{"message":{"connectedPeers":1450,"sendFailRate":0,"timeSinceLastMsgReceived":"871.339081ms","timeSinceLastMsgSent":"871.339081ms"},"timestamp":"2024-07-26T13:24:17.871342367-05:00","duration":5962},"router":{"message":{"longestRunningRequest":"639.482164ms","outstandingRequests":2},"timestamp":"2024-07-26T13:24:17.871334081-05:00","duration":3497}},"healthy":false}
 ```
+
+Stop node with Ctrl-C and connect to testnet (fuji) with:
+```sh
 ./build/avalanchego --network-id=fuji
 ```
 
-Using protobuf codegen will not work because `buf-cli` doesn't support OpenBSD/adJ as we reported at https://github.com/bufbuild/buf/issues/3047
+Check its version with:
+```sh
+%curl --location --request POST 'http://127.0.0.1:9650/ext/info' \--header 'Content-Type: application/json' \--data-raw '{"jsonrpc":"2.0","id" :1,"method" :"info.getNodeVersion"}'
+
+{"jsonrpc":"2.0","result":{"version":"avalanchego/1.11.10","databaseVersion":"v1.4.5","rpcProtocolVersion":"36","gitCommit":"c91cddbd4532537152da4661ed6abbd6d8a437dc","vmVersions":{"avm":"v1.11.10","evm":"v0.13.7","platform":"v1.11.10"}},"id":1}
+```
+
+
+Using protobuf codegen will not work because `buf-cli` doesn't support OpenBSD/adJ as we reported at <https://github.com/bufbuild/buf/issues/3047>
 
 But the mock codegen works:
 
