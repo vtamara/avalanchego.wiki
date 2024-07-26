@@ -5,7 +5,7 @@ Today 26.Jul.2024 we found the version of the mainnet of AVAX with:
 {"jsonrpc":"2.0","result":{"version":"avalanchego/1.11.10","databaseVersion":"v1.4.5","rpcProtocolVersion":"36","gitCommit":"532a1a7fd27eb284c29259b48bfa11e3770640d7","vmVersions":{"avm":"v1.11.10","evm":"v0.13.7","platform":"v1.11.10"}},"id":1}%
 ```
 
-The version v1.11 is code-named Durango and since we had a port of 1.11.6 we decided to upgrade to the latest version.
+The version v1.11 is code-named Durango and since we had a port of 1.11.6 we decided to upgrade to 1.11.10 that is running in mainnet.
 
 
 # 1. Platform 1
