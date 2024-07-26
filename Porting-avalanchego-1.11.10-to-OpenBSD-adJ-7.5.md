@@ -133,11 +133,12 @@ Initially it didn´t operate for memory. Changes required before running:
 -n: file descriptors                32768
 ```
 
-## 2.1 Minimal example of usage as node with a public IP
+## 2.1 Usage as node in testnet with a public IP
 
-./build/avalanchego --http-host 190.71.
+```
+% ./build/avalanchego --http-host 90.72.132.112 --network-id=fuji
 
-
+```
 
 # 2. Platform 3
 
