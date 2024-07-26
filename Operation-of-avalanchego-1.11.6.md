@@ -134,8 +134,9 @@ Note: Ethereum has its own notion of networkID and chainID. The C-Chain uses 1 a
 index.getContainerByID, index.getContainerByIndex. index.getContainerRange, index.getIndex, index.getLastAccepted, index.isAccepted
 * Info. This API can be used to access basic information about the node. [Doc](https://docs.avax.network/reference/avalanchego/info-api). 
  acps, isBootstrapped, getBlockchainID, getNetworkID, getNetworkName, getNodeID, getNodeIP, getNodeVersion, getTxFee, getVMs, peers, uptime
-*
-* This API can be used for measuring node health and debugging. [Doc](https://docs.avax.network/reference/avalanchego/api/admin)
+* IPC. The IPC API allows users to create a UNIX domain socket for a blockchain to publish to. When the blockchain accepts a vertex/block it will publish the vertex to the socket.  A node will only expose this API if it is started with command-line argument `api-ipcs-enabled=true`. publishBlockchain - DEPRECATED, unpublishBlockchain - DEPRECATED
+* Metrics. The API allows clients to get statistics about a node’s health and performance. [Doc](https://docs.avax.network/reference/avalanchego/metrics-api). metrics
+* PlatformVM. This API allows clients to interact with the P-Chain (Platform Chain), which maintains Avalanche’s validator set and handles blockchain creation. [Doc](https://docs.avax.network/reference/avalanchego/api/admin)
 
 
 
@@ -144,5 +145,15 @@ This API can be accessed easily with node.js using AvalancheJS:
 https://docs.avax.network/tooling/avalanchejs-overview
 
 
+```
+% curl --location --request POST 'http://90.72.132.112:9650/ext/info' \--header 'Content-Type: application/json' \--data-raw '{"jsonrpc":"2.0","id" :1,"method" :"info.getNodeVersion"}'                   
+{"jsonrpc":"2.0","result":{"version":"avalanchego/1.11.6","databaseVersion":"v1.4.5","rpcProtocolVersion":"35","gitCommit":"507d952e8f4797a61116d59e6a47b33e4ba96644","vmVersions":{"avm":"v1.11.6","evm":"v0.13.4","platform":"v1.11.6"}},"id":1}
+
+
+% curl --location --request POST 'https://api.avax.network:443/ext/info' \--header 'Content-Type: application/json' \--data-raw '{"jsonrpc":"2.0","id" :1,"method" :"info.getNodeVersion"}'      
+{"jsonrpc":"2.0","result":{"version":"avalanchego/1.11.10","databaseVersion":"v1.4.5","rpcProtocolVersion":"36","gitCommit":"532a1a7fd27eb284c29259b48bfa11e3770640d7","vmVersions":{"avm":"v1.11.10","evm":"v0.13.7","platform":"v1.11.10"}},"id":1}
+```
+
+This API allows clients to interact with the P-Chain (Platform Chain), which maintains Avalanche’s validator set and handles blockchain creation.
 
 
