@@ -135,10 +135,12 @@ Initially it didn´t operate for memory. Changes required before running:
 
 ## 2.1 Usage as node in testnet with a public IP
 
-```
+```sh
 % ./build/avalanchego --http-host 90.72.132.112 --network-id=fuji
 
 ```
+As explained at https://docs.avax.network/nodes/run/node-manually  this could take up to one day to complete bootstrap.
+
 
 # 2. Platform 3
 
