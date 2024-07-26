@@ -1,3 +1,12 @@
+Today 26.Jul.2024 we found the version of the mainnet of AVAX with:
+
+```
+% curl --location --request POST 'https://api.avax.network:443/ext/info' \--header 'Content-Type: application/json' \--data-raw '{"jsonrpc":"2.0","id" :1,"method" :"info.getNodeVersion"}'                         
+{"jsonrpc":"2.0","result":{"version":"avalanchego/1.11.10","databaseVersion":"v1.4.5","rpcProtocolVersion":"36","gitCommit":"532a1a7fd27eb284c29259b48bfa11e3770640d7","vmVersions":{"avm":"v1.11.10","evm":"v0.13.7","platform":"v1.11.10"}},"id":1}%
+```
+
+The version v1.11 is code-named Durango and since we had a port of 1.11.6 we decided to upgrade to the latest version.
+
 
 # 1. Platform 1
 
@@ -50,7 +59,7 @@ All the tests passed
 % ./scripts/build_test.sh
 ```
 
-## 1.2 Example of usage
+## 1.2 Minimal example of usage
 
 Based on https://github.com/ava-labs/avalanchego/blob/master/README.md,  https://github.com/vtamara/avalanchego/wiki/Operation-of-avalanchego-1.11.6 and https://github.com/ava-labs/avalanchego/blob/master/CONTRIBUTING.md
 
@@ -111,7 +120,7 @@ Initially it didn´t operate for memory. Changes required before running:
 ```sh
 % ulimit -n 32768
 % ulimit -d 7716864
-% ulimit -m 64355676
+% ulimit -m 14045680
 % ulimit -a                                     
 -t: cpu time (seconds)              unlimited
 -f: file size (blocks)              unlimited
