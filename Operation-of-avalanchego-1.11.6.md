@@ -122,12 +122,13 @@ We used the configuration for postman available at https://github.com/ava-labs/a
 ![image](https://github.com/vtamara/avalanchego/assets/701221/926badc1-ca50-4fce-9fea-604d0b3d19d0)
 
 
-We will copy here the descriptions given there and link the documentation:
+We will copy here the descriptions given there and link the documentation (seems differente versions):
 
 * Admin: This API can be used for measuring node health and debugging. [Doc](https://docs.avax.network/reference/avalanchego/admin-api). alias, aliasChain, getChainAliases, getLoggerLevel, loadVMs, lockProfile, memoryProfile, setLoggerLevel, startCPUProfiler, stopCPUProfiler
 * Auth: Authentication. Not documented. newToken, revokeToken, changePassword
 * AVM: The X-Chain, Avalanche’s native platform for creating and trading assets, is an instance of the Avalanche Virtual Machine (AVM). This API allows clients to create and trade assets on the X-Chain and other instances of the AVM. [Doc](https://docs.avax.network/reference/avalanchego/x-chain/api). buildGenesis, createAddress - DEPRECATED, createFixedCapAsset - DEPRECATED,createNFTAsset - DEPRECATED, createVariableCapAsset - DEPRECATED, export - DEPRECATED, exportKey - DEPRECATED, getAddressTxs - DEPRECATED, getAllBalances - DEPRECATED, getAssetDescription, getBalance - DEPRECATED, getBlock, getBlockByHeight, getHeight, getTx, getTxStatus - DEPRECATED, getUTXOs, import - DEPRECATED, importKey - DEPRECATED, issueTx, listAddresses - DEPRECATED, mint - DEPRECATED, mintNFT - DEPRECATED, send - DEPRECATED, sendMultiple - DEPRECATED, sendNFT - DEPRECATED, wallet_issueTx, wallet_send, wallet_sendMultiple
-* 
+* EVM: his document describes the API of the C-Chain, which is an instance of the Ethereum Virtual Machine (EVM.)
+Note: Ethereum has its own notion of networkID and chainID. The C-Chain uses 1 and 43110 for these values, obtained using the net_version and eth_chainId methods shown below. These have no relationship to AVA’s view of networkID and chainID, and are purely internal to the C-Chain. eth_baseFee, eth_blockNumber, eth_call, eth_chainId, eth_getAssetBalance, eth_getBalance, eth_getChainConfig, eth_maxPriorityFeePerGas, eth_signTransaction, eth_getTransactionCount, eth_sendRawTransaction, eth_getBlockByHash, eth_getBlockByNumber, eth_getTransactionByHash, eth_getTransactionReceipt, export, exportAVAX, exportKey, getAtomicTx, getAtomicTxStatus, getUTXOs, import, importAVAX, importKey, issueTx, net_version, personal_newAccount, personal_importRawKey, personal_listAccounts, personal_unlockAccount, txpool_status, web3_clientVersion, web3_sha3, admin_setLogLevel, admin_startCPUProfiler, admin_stopCPUProfiler, admin_memoryProfile, admin_lockProfile,
 
 * This API can be used for measuring node health and debugging. [Doc](https://docs.avax.network/reference/avalanchego/api/admin)
 
