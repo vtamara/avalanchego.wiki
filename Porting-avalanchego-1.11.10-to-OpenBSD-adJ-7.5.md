@@ -59,7 +59,7 @@ All the tests passed
 % ./scripts/build_test.sh
 ```
 
-## 1.2 Minimal example of usage
+## 1.2 Minimal example of usage in localhost
 
 Based on https://github.com/ava-labs/avalanchego/blob/master/README.md,  https://github.com/vtamara/avalanchego/wiki/Operation-of-avalanchego-1.11.6 and https://github.com/ava-labs/avalanchego/blob/master/CONTRIBUTING.md
 
@@ -133,6 +133,10 @@ Initially it didn´t operate for memory. Changes required before running:
 -n: file descriptors                32768
 ```
 
+## 2.1 Minimal example of usage as node with a public IP
+
+./build/avalanchego --http-host 190.71.
+
 
 
 # 2. Platform 3
@@ -145,24 +149,24 @@ Initially it didn´t operate for memory. Changes required before running:
 
 It compiles and the all the regression test passed with one exception:
 ```
--test.shuffle 1720170454330531226                                                                                                                               
---- FAIL: TestLookup (0.19s)                                                                                                                                    
-    --- FAIL: TestLookup/localhost (0.19s)                                                                                                                      
+-test.shuffle 1722019718028951535                                                                                                                               
+--- FAIL: TestLookup (0.25s)                                                                                                                                    
+    --- FAIL: TestLookup/localhost (0.25s)                                                                                                                      
         lookup_test.go:41:                                                                                                                                      
                 Error Trace:    /home/vtamara/comp/go/avalanchego/utils/ips/lookup_test.go:41                                                                   
                 Error:          Not equal:                                                                                                                      
-                                expected: net.IP{0x7f, 0x0, 0x0, 0x1}                                                                                           
-                                actual  : net.IP{0xbe, 0x47, 0x8a, 0x76}                                                                                        
+                                expected: netip.Addr{addr:netip.uint128{hi:0x0, lo:0xffff7f000001}, z:(*intern.Value)(0xc000118078)}
+                                actual  : netip.Addr{addr:netip.uint128{hi:0x0, lo:0xffffbe478a76}, z:(*intern.Value)(0xc000118078)}
                                                                                                                                                                 
                                 Diff:                                                                                                                           
                                 --- Expected                                                                                                                    
                                 +++ Actual                                                                                                                      
-                                @@ -1,3 +1,3 @@                                                                                                                 
-                                 (net.IP) (len=4) {                                                                                                             
-                                - 00000000  7f 00 00 01                                       |....|                                                            
-                                + 00000000  be 47 8a 76                                       |.G.v|                                                            
-                                 }                                                                                                                              
-                Test:           TestLookup/localhost                            
+                                @@ -3,3 +3,3 @@                                                                                                                 
+                                   hi: (uint64) 0,                                                                                                              
+                                -  lo: (uint64) 281472812449793                                                                                                 
+                                +  lo: (uint64) 281473874102902                                                                                                 
+                                  },                                                                                                                            
+                Test:           TestLookup/localhost                                                                                                            
 FAIL                                    
-coverage: 25.6% of statements
+coverage: 13.7% of statements
 ```
