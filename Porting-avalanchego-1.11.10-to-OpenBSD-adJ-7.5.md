@@ -52,7 +52,7 @@ All the tests passed
 
 ## 1.2 Example of usage
 
-Based on https://github.com/ava-labs/avalanchego/blob/master/README.md and https://github.com/vtamara/avalanchego/wiki/Operation-of-avalanchego-1.11.6
+Based on https://github.com/ava-labs/avalanchego/blob/master/README.md,  https://github.com/vtamara/avalanchego/wiki/Operation-of-avalanchego-1.11.6 and https://github.com/ava-labs/avalanchego/blob/master/CONTRIBUTING.md
 
 Run a node connected to mainnet with the following:
 ```sh
@@ -90,8 +90,6 @@ Generating vms/platformvm/txs/mock_unsigned_tx.go...
 Generating x/merkledb/mock_db.go...
 SUCCESS
 ```
-
-## 1.3. Usage from https://github.com/ava-labs/avalanchego/blob/master/CONTRIBUTING.md
 
 After chaging `grep` with `ggrep` it worked:
 ```
