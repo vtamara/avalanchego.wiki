@@ -116,7 +116,7 @@ It will answer requests like:
 {"checks":{"P":{"error":"not yet run","timestamp":"0001-01-01T00:00:00Z","duration":0},"bootstrapped":{"message":["11111111111111111111111111111111LpoYY"],"error":"subnets not bootstrapped","timestamp":"2024-07-05T05:30:16.663155047-05:00","duration":1092,"contiguousFailures":1,"timeOfFirstFailure":"2024-07-05T05:30:16.663155047-05:00"},"database":{"timestamp":"2024-07-05T05:30:16.663168753-05:00","duration":4218},"diskspace":{"message":{"availableDiskBytes":176929251328},"timestamp":"2024-07-05T05:30:16.66316183-05:00","duration":2385},"network":{"message":{"connectedPeers":816,"sendFailRate":0,"timeSinceLastMsgReceived":"663.169364ms","timeSinceLastMsgSent":"663.169364ms"},"timestamp":"2024-07-05T05:30:16.663172079-05:00","duration":5791},"router":{"message":{"longestRunningRequest":"0s","outstandingRequests":0},"timestamp":"2024-07-05T05:30:16.663154015-05:00","duration":1714}},"healthy":false}
 ```
 
-Since it exposes an API, we can use poastman (https://web.postman.co/) to test it.   
+Since it exposes an API, we can use postman (https://web.postman.co/) to test it.   
 We used the configuration for postman available at https://github.com/ava-labs/avalanche-postman-collection?tab=readme-ov-file
 
 ![image](https://github.com/vtamara/avalanchego/assets/701221/926badc1-ca50-4fce-9fea-604d0b3d19d0)
