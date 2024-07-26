@@ -136,7 +136,8 @@ index.getContainerByID, index.getContainerByIndex. index.getContainerRange, inde
  acps, isBootstrapped, getBlockchainID, getNetworkID, getNetworkName, getNodeID, getNodeIP, getNodeVersion, getTxFee, getVMs, peers, uptime
 * IPC. The IPC API allows users to create a UNIX domain socket for a blockchain to publish to. When the blockchain accepts a vertex/block it will publish the vertex to the socket.  A node will only expose this API if it is started with command-line argument `api-ipcs-enabled=true`. publishBlockchain - DEPRECATED, unpublishBlockchain - DEPRECATED
 * Metrics. The API allows clients to get statistics about a node’s health and performance. [Doc](https://docs.avax.network/reference/avalanchego/metrics-api). metrics
-* PlatformVM. This API allows clients to interact with the P-Chain (Platform Chain), which maintains Avalanche’s validator set and handles blockchain creation. [Doc](https://docs.avax.network/reference/avalanchego/api/admin)
+* PlatformVM. This API allows clients to interact with the P-Chain (Platform Chain), which maintains Avalanche’s validator set and handles blockchain creation. [Doc](https://docs.avax.network/reference/avalanchego/api/admin). Deprecated.
+* 
 
 
 
