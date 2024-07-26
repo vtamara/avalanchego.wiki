@@ -6,8 +6,7 @@
 * 64 GB en RAM.
 * 1.5T en disco
 
-```sh
-% 
+```sh 
 % uname -a
 OpenBSD mi.servidor.org 7.5 APRENDIENDODEJESUS.MP#2 amd64
 % doas pkg_add go
