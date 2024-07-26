@@ -124,7 +124,10 @@ We used the configuration for postman available at https://github.com/ava-labs/a
 
 We will copy here the descriptions given there and link the documentation:
 
-* Admin: This API can be used for measuring node health and debugging. [Doc](https://docs.avax.network/reference/avalanchego/admin-api). alias, aliasChain, getChainAliases, getLoggerLevel, loadVMs, lockProfile, memoryProfile, setLoggerLevel, startCPUProfiler, stopCPUProfiler, 
+* Admin: This API can be used for measuring node health and debugging. [Doc](https://docs.avax.network/reference/avalanchego/admin-api). alias, aliasChain, getChainAliases, getLoggerLevel, loadVMs, lockProfile, memoryProfile, setLoggerLevel, startCPUProfiler, stopCPUProfiler
+* Auth: Authentication. Not documented. newToken, revokeToken, changePassword
+* AVM: The X-Chain, Avalanche’s native platform for creating and trading assets, is an instance of the Avalanche Virtual Machine (AVM). This API allows clients to create and trade assets on the X-Chain and other instances of the AVM. [Doc](https://docs.avax.network/reference/avalanchego/x-chain/api). buildGenesis, createAddress - DEPRECATED, createFixedCapAsset - DEPRECATED,createNFTAsset - DEPRECATED, createVariableCapAsset - DEPRECATED, export - DEPRECATED, exportKey - DEPRECATED, getAddressTxs - DEPRECATED, getAllBalances - DEPRECATED, getAssetDescription, getBalance - DEPRECATED
+
 * This API can be used for measuring node health and debugging. [Doc](https://docs.avax.network/reference/avalanchego/api/admin)
 
 
