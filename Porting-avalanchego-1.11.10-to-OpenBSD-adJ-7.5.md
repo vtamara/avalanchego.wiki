@@ -141,6 +141,10 @@ Initially it didn´t operate for memory. Changes required before running:
 ```
 As explained at https://docs.avax.network/nodes/run/node-manually  this could take up to one day to complete bootstrap.  In our test it took 15 hourse until we saw "starting consesus" of P-Chain, C-Chain and finally X-Chain.
 
+## 2.2 Usage as validator in testnet
+
+As described at <https://docs.avax.network/nodes/validate/add-a-validator>
+
 
 # 2. Platform 3
 
