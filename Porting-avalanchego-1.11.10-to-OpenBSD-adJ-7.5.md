@@ -143,8 +143,26 @@ As explained at https://docs.avax.network/nodes/run/node-manually  this could ta
 
 ## 2.2 Usage as validator in testnet
 
-As described at <https://docs.avax.network/nodes/validate/add-a-validator>
+As described at <https://docs.avax.network/nodes/validate/add-a-validator> we find parameters with:
 
+```sh
+curl -X POST --data '{
+    "jsonrpc":"2.0",
+    "id"     :1,
+    "method" :"info.getNodeID"
+}' -H 'content-type:application/json' 90.72.132.112:9650/ext/info
+{
+  "jsonrpc":"2.0",
+  "result":{
+    "nodeID":"NodeID-6d4VNVPxnk8g4NHfFR2ombAz1W23454pw",
+    "nodePOP":{
+      "publicKey":"0xaa6ddd6fc24dafda69719fd8bb453664b599183fc67476cc747b0b9a29da9fbeb606178f2568083d44e4660081e3e720",
+      "proofOfPossession":"0x96bdf342ff4f7efb5fc1730c6b1473cb94c8c838a7815638c15b89b1367f66c150c04a5cbdab50760807fa35097d90ec0ceedbdca87c48a79ca3fde7be3cb9590d9526d5f2ad26b2f711b5ccca93c239a4f78a595ab910a9d6ca15b3fe990afb"
+     }
+   },
+   "id":1
+}
+```
 
 # 2. Platform 3
 
