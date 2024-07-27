@@ -164,6 +164,12 @@ curl -X POST --data '{
 }
 ```
 
+Then in test.core.app I connected the wallet core that I also set in test mode, crossed 3 avax from c-chain to p-chain.
+And used 2 for validation
+
+![image](https://github.com/user-attachments/assets/3d7ef5a7-e9e0-4da3-9abb-348460537e9d)
+
+
 # 2. Platform 3
 
 * Intel Core i5-8265U CPU @ 1.60GHz
