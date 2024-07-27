@@ -139,7 +139,7 @@ Initially it didn´t operate for memory. Changes required before running:
 % ./build/avalanchego --http-host 90.72.132.112 --network-id=fuji
 
 ```
-As explained at https://docs.avax.network/nodes/run/node-manually  this could take up to one day to complete bootstrap.
+As explained at https://docs.avax.network/nodes/run/node-manually  this could take up to one day to complete bootstrap.  In our test it took 15 hourse until we saw "starting consesus" of P-Chain, C-Chain and finally X-Chain.
 
 
 # 2. Platform 3
