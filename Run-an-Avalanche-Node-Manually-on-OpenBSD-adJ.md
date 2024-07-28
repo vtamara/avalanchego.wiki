@@ -40,15 +40,23 @@ The installation of the base system is straightforward.  After the first boot X-
         % ulimit -m 64355676
       ```
 
-# 2. Install avalnachego ported to OpenBSD/adJ
+# 2. Install and test avalanchego ported to OpenBSD/adJ
 
-```
+```sh
 git clone https://github.com/vtamara/avalanchego
 cd avalanchego
 git checkout v1.11.10adJ
 ./scripts/build.sh
 ./build/avalanchego --version
 ./scripts/build_test.sh
-./build/avalanchego   # Start node connected to mainnet, it would require one week to sync
 ```
 
+# 3. Run a node locally
+
+From the directory with sources of avalanchego just run:
+
+```sh
+./build/avalanchego   
+```
+
+This will start a node connected to mainnet, it would require one week to sync.
