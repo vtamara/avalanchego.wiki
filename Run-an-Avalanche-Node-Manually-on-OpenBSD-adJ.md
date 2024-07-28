@@ -10,3 +10,45 @@ As guest we configured a virtual machine with 3 processors, 4G of RAM, EFI enabl
 
 The installation of the base system is straightforward.  After the first boot X-Window will start although the screen resolution will always be 2530x768 that was bigger than the one of our host system, so we had to use Right-Ctrl-C to switch between autoscale and an usable display.
 
+
+# 2. Preparing the guest system
+
+* On adJ 7.5 just install the official `go` package
+       ```
+       export PKG_PATH=https://cdn.openbsd.org/pub/OpenBSD/7.5/packages/amd64/
+       pkg_add go
+       ```
+* Increase the file descriptors limit:
+  1. Edit `/etc/sysctl.conf` to increase hard limit of file descriptors:
+
+        kern.maxfiles=32768
+  2. After that restart or run `doas sysctl -w kern.maxfiles=32768`
+  3. Then edit `/etc/login.conf` and increase in the class `staff` (or in the one you use) the limit of files descriptors:
+
+        :openfiles-max=32768:\
+  4. Then run 
+
+        doas cap_mkdb /etc/login.conf
+  5. Finally restart your session (ssh if it is remote or window manager if it is local) and run:
+
+       ulimit -n 32768
+* In the shell session where you will run avalanchego increase limits:
+  
+      ```
+        % ulimit -n 32768
+        % ulimit -d 7716864
+        % ulimit -m 64355676
+      ```
+
+# 2. Install avalnachego ported to OpenBSD/adJ
+
+```
+git clone https://github.com/vtamara/avalanchego
+cd avalanchego
+git checkout v1.11.10adJ
+./scripts/build.sh
+./build/avalanchego --version
+./scripts/build_test.sh
+./build/avalanchego   # Start node connected to mainnet, it would require one week to sync
+```
+
