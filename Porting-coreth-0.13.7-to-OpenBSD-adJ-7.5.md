@@ -8,3 +8,5 @@
 % go mod edit --replace "github.com/ava-labs/avalanchego@v1.11.10-prerelease"="github.com/vtamara/avalanchego@v1.11.10adJ"
 % ./scripts/build.sh
 ```
+
+After I updated avalanchego 1.11.10adJ to use my fork of coreth at v0.13.7adJ
