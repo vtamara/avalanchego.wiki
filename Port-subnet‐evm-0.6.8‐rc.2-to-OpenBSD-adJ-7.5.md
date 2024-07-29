@@ -1,9 +1,9 @@
 
 ```sh
-% git checkout 194a7b59bc1b9e79cd98f0247007287d37681ddd # version 1.8.2
-% git tag -a v1.8.2 -m "Version 1.8.2" # add tag to our fork
-% git push origin v1.8.2
-% git checkout -b v1.8.2adJ
+% git checkout bdb33fd6b0f24ffd7a5b # version 0.6.8-rc.2
+% git tag -a v0.6.8-rc.2 -m "Version 0.6.8-rc.2" # add tag to our fork
+% git push origin v0.6.8-rc.2
+% git checkout -b v0.6.8rc.2adJ
 ```
 
 I updated avalanchego and coreth (see )
