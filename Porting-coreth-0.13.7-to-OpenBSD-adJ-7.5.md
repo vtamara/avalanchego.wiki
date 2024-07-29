@@ -10,3 +10,5 @@
 ```
 
 After I updated avalanchego 1.11.10adJ to use my fork of coreth at v0.13.7adJ
+
+To test I removed `-race` from `scripts/build_test.sh` and run it.
