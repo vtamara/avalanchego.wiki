@@ -8,11 +8,9 @@
 % go mod edit --replace "github.com/ava-labs/avalanchego@v1.11.8"="github.com/vtamara/avalanchego@v1.11.10adJ"
 % go mod tidy
 % ./scripts/build.sh
+% go test ./...
 ```
 
-After I updated avalanchego 1.11.10adJ to use my fork of coreth at v0.13.7adJ
-
-To test I removed `-race` from `scripts/build_test.sh` and run it.
 
 Since coreth implements contracts chain i.e c-Chain in Avalanchego, we think it should answer to requests to that API.
 
