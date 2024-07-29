@@ -18,6 +18,8 @@ Eliminé la línea toolchain go1.22.3 --that was generating an error during buil
 % go mod tidy
 % ./scripts/build.sh
 % go test ./...
+% ./bin/avalanche-network-runner --version
+avalanche-network-runner version 1.8.2
 ```
 
 
