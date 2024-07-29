@@ -8,9 +8,12 @@
 
 Actualicé avalanchego y coreth
 
+Eliminé la línea toolchain go1.22.3 --that was generating an error during build.sh-- and since we are running go 1.22.0
+
+
 ```
 % git cherry-pick 768bbcc71 # updates blst to 0.3.12 see https://github.com/ava-labs/coreth/issues/614
-% go mod edit --replace "github.com/ava-labs/avalanchego@v1.11.8"="github.com/vtamara/avalanchego@v1.11.10adJ"
+% go mod edit --replace "github.com/ava-labs/avalanchego@v1.11.10-prerelease"="github.com/vtamara/avalanchego@v1.11.10adJ"
 % go mod edit --replace "github.com/ava-labs/coreth@v0.13.7"="github.com/vtamara/coreth@v0.13.7adJ"
 % go mod tidy
 % ./scripts/build.sh
