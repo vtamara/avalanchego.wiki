@@ -4,8 +4,14 @@
 % git tag -a v1.8.2 -m "Version 1.8.2" # add tag to our fork
 % git push origin v1.8.2
 % git checkout -b v1.8.2adJ
+```
+
+Actualicé avalanchego y coreth
+
+```
 % git cherry-pick 768bbcc71 # updates blst to 0.3.12 see https://github.com/ava-labs/coreth/issues/614
 % go mod edit --replace "github.com/ava-labs/avalanchego@v1.11.8"="github.com/vtamara/avalanchego@v1.11.10adJ"
+% go mod edit --replace "github.com/ava-labs/coreth@v0.13.7"="github.com/vtamara/coreth@v0.13.7adJ"
 % go mod tidy
 % ./scripts/build.sh
 % go test ./...
