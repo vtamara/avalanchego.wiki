@@ -21,4 +21,5 @@ Eliminé la línea toolchain go1.22.3 --that was generating an error during buil
 avalanche-network-runner version 1.8.2
 ```
 
+Running `scripts/e2e.sh` I noticed it tried to test with avalanchego 1.11.5 and subnet-evm 0.6.4 with a notice "this avago and subnet-evm versions must have compatibility at rpc protocol level" so I ported subnet-evm 0.
 
