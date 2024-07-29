@@ -1,3 +1,6 @@
+This tool will manage several avalanche nodes and their subnetworks.
+
+For that reason it will require avalanchego, coreth and to run it will also need subnet-evm.
 
 ```sh
 % git checkout 194a7b59bc1b9e79cd98f0247007287d37681ddd # version 1.8.2
@@ -6,9 +9,9 @@
 % git checkout -b v1.8.2adJ
 ```
 
-I updated avalanchego and coreth (see )
+I updated avalanchego and coreth (see <https://github.com/ava-labs/avalanche-network-runner/issues/726> )
 
-Eliminé la línea toolchain go1.22.3 --that was generating an error during build.sh-- and since we are running go 1.22.0
+I removed the line toolchain go1.22.3 --that was generating an error about syscall during build.sh possibly because on OpenBSD the go toolchain is patched-- and since we are running go 1.22.0
 
 ```
 % git cherry-pick 768bbcc71 # updates blst to 0.3.12 see https://github.com/ava-labs/coreth/issues/614
