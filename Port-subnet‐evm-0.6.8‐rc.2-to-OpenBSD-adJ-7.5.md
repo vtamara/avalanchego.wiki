@@ -4,22 +4,19 @@
 % git tag -a v0.6.8-rc.2 -m "Version 0.6.8-rc.2" # add tag to our fork
 % git push origin v0.6.8-rc.2
 % git checkout -b v0.6.8rc.2adJ
-```
 
-I updated avalanchego and coreth (see )
-
-Eliminé la línea toolchain go1.22.3 --that was generating an error during build.sh-- and since we are running go 1.22.0
-
-```
-% git cherry-pick 768bbcc71 # updates blst to 0.3.12 see https://github.com/ava-labs/coreth/issues/614
-% go mod edit --replace "github.com/ava-labs/avalanchego@v1.11.10-prerelease"="github.com/vtamara/avalanchego@v1.11.10adJ"
+% git cherry-pick b44a8037c829f9 # updates blst to 0.3.12 see https://github.com/ava-labs/coreth/issues/614
+% go mod edit --replace "github.com/ava-labs/avalanchego@v1.11.10"="github.com/vtamara/avalanchego@v1.11.10adJ"
+% go mod tidy
 % go mod edit --replace "github.com/ava-labs/coreth@v0.13.7"="github.com/vtamara/coreth@v0.13.7adJ"
 % go mod tidy
-% ./scripts/build.sh
-% go test ./...
-% ./bin/avalanche-network-runner --version
-avalanche-network-runner version 1.8.2
+% ./scripts/build.sh 
+Using branch: v0.6.8-rc.2
+Building Subnet EVM @ GitCommit: bdb33fd6b0f24ffd7a5b1522f62c7580fdd189e2 at /home/vtamara/comp/go/subnet-evm/build/subnet-evm
+Symlinking /home/vtamara/comp/go/subnet-evm/build/subnet-evm to /home/vtamara/.avalanchego/plugins/srEXiWaHuhNyGwPUi444Tu47ZEDwxTWrbQiuD7FmgSAQ6X7Dy
+% ./scripts/build_test.sh
+%  ~/.avalanchego/plugins/srEXiWaHuhNyGwPUi444Tu47ZEDwxTWrbQiuD7FmgSAQ6X7Dy --version
+Subnet-EVM/v0.6.8@468ca45b26547e91d7db2c4c986bc2e50d359b31 [AvalancheGo=v1.11.10, rpcchainvm=36]
 ```
-
-Running `scripts/e2e.sh` I noticed it tried to test with avalanchego 1.11.5 and subnet-evm 0.6.4 with a notice "this avago and subnet-evm versions must have compatibility at rpc protocol level" so I ported subnet-evm 0.
+Following <https://docs.avax.network/build/subnet/deploy/custom-vm-subnet>
 
