@@ -27,11 +27,54 @@ avalanche-network-runner version 1.8.2
 Running `scripts/e2e.sh` I noticed it tried to test with avalanchego 1.11.5 and subnet-evm 0.6.4 with a notice "this avago and subnet-evm versions must have compatibility at rpc protocol level" so I ported subnet-evm 0.
 
 
+# Testing a local net
+
+Clone and compile the ported avalanchego at `${HOME}/go/src/github.com/ava-labs/avalanchego/build/avalanchego` following the instructions of https://github.com/vtamara/avalanchego/wiki/Run-an-Avalanche-Node-Manually-on-OpenBSD-adJ
+
+Clone and compile the ported subnet-evm at `~/comp/go/subnet/evm`
+
+Clone and compile the ported avalanche-network-runner at `~/comp/go/subnet/avalanche-network-runner`
+
+Ensure paths and binaries with:
+
+
 ```
 export AVALANCHEGO_EXEC_PATH="${HOME}/go/src/github.com/ava-labs/avalanchego/build/avalanchego"
 export AVALANCHEGO_PLUGIN_PATH="${HOME}/go/src/github.com/ava-labs/avalanchego/build/plugins"
+ln -sf $HOME/comp/go/subnet-evm/build/subnet-evm ~/go/src/github.com/ava-labs/avalanchego/build/plugins/srEXiWaHuhNyGwPUi444Tu47ZEDwxTWrbQiuD7FmgSAQ6X7Dy
 ```
 
-subnet-evm must be compiled. Supposing at ~/comp/go/subnet/evm:
+Then from the subnet-evm directory run:
 
-ln -sf ${HOME}/comp/go/subnet-evm/plugins
+```
+cd ~/comp/go/subnet-evm
+../avalanche-network-runner/bin/avalanche-network-runner server \
+  --log-level debug \
+  --port=":8080" \
+  --grpc-gateway-port=":8081"
+```
+
+This should present something like:
+
+```
+[07-30|09:13:08.592] INFO server/server.go:180 dialing gRPC server for gRPC gateway {"port": ":8080"}
+[07-30|09:13:08.592] INFO server/server.go:170 serving gRPC server {"port": ":8080"}
+[07-30|09:13:08.593] INFO server/server.go:204 serving gRPC gateway {"port": ":8081"}
+```
+
+From a different terminal and from the same directory it is possible to start a new subnet using a genesis block located for example at 
+`./.devcontainer/genesis-example.json` with:
+
+```
+../avalanche-network-runner/bin/avalanche-network-runner control start \
+  --log-level debug \
+  --endpoint="0.0.0.0:8080" \
+  --number-of-nodes=5 \
+  --blockchain-specs '[{"vm_name": "subnetevm", "genesis": "./custom-genesis.json"}]'
+```
+
+And to check the RPC ports with:
+```
+avalanche-network-runner control list-rpcs
+```
+
