@@ -20,5 +20,4 @@ Subnet-EVM/v0.6.8@468ca45b26547e91d7db2c4c986bc2e50d359b31 [AvalancheGo=v1.11.10
 ```
 We tested along with avalanche-network-runner as described at https://github.com/vtamara/avalanchego/wiki/Porting-avalanche%E2%80%90network%E2%80%90runner-1.8.2-to-OpenBSD-adJ-7.5
 
-We should follow <https://docs.avax.network/build/subnet/deploy/custom-vm-subnet>
 
