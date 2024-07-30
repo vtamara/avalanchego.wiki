@@ -26,3 +26,12 @@ avalanche-network-runner version 1.8.2
 
 Running `scripts/e2e.sh` I noticed it tried to test with avalanchego 1.11.5 and subnet-evm 0.6.4 with a notice "this avago and subnet-evm versions must have compatibility at rpc protocol level" so I ported subnet-evm 0.
 
+
+```
+export AVALANCHEGO_EXEC_PATH="${HOME}/go/src/github.com/ava-labs/avalanchego/build/avalanchego"
+export AVALANCHEGO_PLUGIN_PATH="${HOME}/go/src/github.com/ava-labs/avalanchego/build/plugins"
+```
+
+subnet-evm must be compiled. Supposing at ~/comp/go/subnet/evm:
+
+ln -sf ${HOME}/comp/go/subnet-evm/plugins
