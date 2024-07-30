@@ -93,8 +93,8 @@ ata/network_20240730_144744/node5/db"  plugin_dir:"/home/vtamara/go/src/github.c
 730_144744"}
 ```
 
-It will be possible to check the RPC ports with:
+It will be possible to check the URIS with:
 ```
-avalanche-network-runner control list-rpcs
+~/comp/go/avalanche-network-runner/bin/avalanche-network-runner control uris
 ```
 
