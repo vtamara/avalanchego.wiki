@@ -67,13 +67,33 @@ From a different terminal and from the same directory it is possible to start a 
 
 ```
 ../avalanche-network-runner/bin/avalanche-network-runner control start \
-  --log-level debug \
-  --endpoint="0.0.0.0:8080" \
+  --log-level debug \              
+  --endpoint="0.0.0.0:8080" \                                                   
   --number-of-nodes=5 \
-  --blockchain-specs '[{"vm_name": "subnetevm", "genesis": "./custom-genesis.json"}]'
+  --blockchain-specs '[{"vm_name": "subnetevm", "genesis": "./tests/load/genesis/genesis.json"}]'
 ```
 
-And to check the RPC ports with:
+It should generate a lot of loggin information in the server terminal (starting 5 nodes and syncronizing them) and after some seconds in the terminal of this command:
+
+```
+[07-30|14:47:44.424] INFO client/client.go:152 start                                                                                                            [07-30|14:47:51.727] INFO ux/output.go:13 start response: cluster_info:{node_names:"node1"  node_names:"node2"  node_names:"node3"  node_names:"node4"  node_names:"node5"  node_infos:{key:"node1"  value:{name:"node1"  exec_path:"/home/vtamara/go/src/github.com/ava-labs/avalanchego/build/avalanchego"  uri:"http://127.0.0.1:9650"  id:"NodeID-7Xhw2mDxuDS44j42TCB6U5579esbSt3Lg"  log_dir:"/tmp/network-runner-root-data/network_20240730_144744/node1/logs"  db_dir:"/tmp/network-runne
+r-root-data/network_20240730_144744/node1/db"  plugin_dir:"/home/vtamara/go/src/github.com/ava-labs/avalanchego/build/plugins"}}  node_infos:{key:"node2"  value
+:{name:"node2"  exec_path:"/home/vtamara/go/src/github.com/ava-labs/avalanchego/build/avalanchego"  uri:"http://127.0.0.1:9652"  id:"NodeID-MFrZFVCXPv5iCn6M9K6X
+duxGTYp891xXZ"  log_dir:"/tmp/network-runner-root-data/network_20240730_144744/node2/logs"  db_dir:"/tmp/network-runner-root-data/network_20240730_144744/node2/
+db"  plugin_dir:"/home/vtamara/go/src/github.com/ava-labs/avalanchego/build/plugins"}}  node_infos:{key:"node3"  value:{name:"node3"  exec_path:"/home/vtamara/g
+o/src/github.com/ava-labs/avalanchego/build/avalanchego"  uri:"http://127.0.0.1:9654"  id:"NodeID-NFBbbJ4qCmNaCzeW7sxErhvWqvEQMnYcN"  log_dir:"/tmp/network-runn
+er-root-data/network_20240730_144744/node3/logs"  db_dir:"/tmp/network-runner-root-data/network_20240730_144744/node3/db"  plugin_dir:"/home/vtamara/go/src/gith
+ub.com/ava-labs/avalanchego/build/plugins"}}  node_infos:{key:"node4"  value:{name:"node4"  exec_path:"/home/vtamara/go/src/github.com/ava-labs/avalanchego/buil
+d/avalanchego"  uri:"http://127.0.0.1:9656"  id:"NodeID-GWPcbFJZFfZreETSoWjPimr846mXEKCtu"  log_dir:"/tmp/network-runner-root-data/network_20240730_144744/node4
+/logs"  db_dir:"/tmp/network-runner-root-data/network_20240730_144744/node4/db"  plugin_dir:"/home/vtamara/go/src/github.com/ava-labs/avalanchego/build/plugins"
+}}  node_infos:{key:"node5"  value:{name:"node5"  exec_path:"/home/vtamara/go/src/github.com/ava-labs/avalanchego/build/avalanchego"  uri:"http://127.0.0.1:9658
+"  id:"NodeID-P7oB2McjBGgW2NXXWVYjV8JEDFoW9xDE5"  log_dir:"/tmp/network-runner-root-data/network_20240730_144744/node5/logs"  db_dir:"/tmp/network-runner-root-d
+ata/network_20240730_144744/node5/db"  plugin_dir:"/home/vtamara/go/src/github.com/ava-labs/avalanchego/build/plugins"}}  pid:40082  root_data_dir:"/tmp/network
+-runner-root-data/network_20240730_144744"  healthy:true  custom_chains_healthy:true  network_id:1337  log_root_dir:"/tmp/network-runner-root-data/network_20240
+730_144744"}
+```
+
+It will be possible to check the RPC ports with:
 ```
 avalanche-network-runner control list-rpcs
 ```
