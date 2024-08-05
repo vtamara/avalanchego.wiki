@@ -173,6 +173,44 @@ And used 2 for validation
 ![image](https://github.com/user-attachments/assets/3d7ef5a7-e9e0-4da3-9abb-348460537e9d)
 
 
+Testing validation during 30 days in testnet failed in day 6 with:
+
+
+```
+[08-05|00:28:45.719] INFO <C Chain> core/blockchain.go:1580 Resetting chain preference               number=35,213,166 hash=e58eb1..0c400f drop=1 dropfrom=5b57a
+1..40217c add=1 addfrom=8de04f..6c65e4                                                                                                                          
+[08-05|00:41:26.640] INFO <C Chain> plugin/evm/atomic_trie.go:219 committed atomic trie                    root=0xd8e9aabfa6a370b1503938165ec57aff7c7d72aedb6b4753e905b2c413676637 height=35,213,312                                                                                                                            
+panic: cannot allocate 67108864 bytes via mmap: cannot allocate memory                                                                                          
+                                                                                                                                                                
+goroutine 3412 [running]:                                                                                                                                       
+github.com/VictoriaMetrics/fastcache.getChunk()                                                                                                                 
+        /home/vtamara/go/pkg/mod/github.com/!victoria!metrics/fastcache@v1.12.1/malloc_mmap.go:28 +0x273                                                        
+github.com/VictoriaMetrics/fastcache.(*bucket).Set(...)                                                                                                                 /home/vtamara/go/pkg/mod/github.com/!victoria!metrics/fastcache@v1.12.1/fastcache.go:348                                                                
+github.com/VictoriaMetrics/fastcache.(*Cache).Set(0xc004de0000, {0xc00f7a1380, 0x20, 0x19adc25?}, {0xc01fbf2240, 0x214, 0xc0229018c0?})                                 /home/vtamara/go/pkg/mod/github.com/!victoria!metrics/fastcache@v1.12.1/fastcache.go:151 +0x24d                                                         
+github.com/ava-labs/coreth/utils.(*MeteredCache).Set(0xc00460eb40, {0xc00f7a1380, 0x20, 0x20}, {0xc01fbf2240, 0x214, 0x214})                                            /home/vtamara/go/pkg/mod/github.com/vtamara/coreth@v0.13.8-0.20240729140257-9562eb5286e7/utils/metered_cache.go:108 +0x65                               
+github.com/ava-labs/coreth/trie/triedb/hashdb.(*Database).removeFromDirties(0xc004315930, {0x44, 0xe4, 0xb1, 0x2a, 0x88, 0x67, 0x8f, 0x56, 0xbf, ...}, ...)             /home/vtamara/go/pkg/mod/github.com/vtamara/coreth@v0.13.8-0.20240729140257-9562eb5286e7/trie/triedb/hashdb/database.go:617 +0x337                      
+github.com/ava-labs/coreth/trie/triedb/hashdb.(*Database).Commit(0xc004315930, {0xae, 0xa4, 0xf, 0xf4, 0xfd, 0xe3, 0x2e, 0x1, 0xf5, ...}, ...)                          /home/vtamara/go/pkg/mod/github.com/vtamara/coreth@v0.13.8-0.20240729140257-9562eb5286e7/trie/triedb/hashdb/database.go:525 +0x372                      
+github.com/ava-labs/coreth/trie.(*Database).Commit(0xc002af3ec0?, {0xae, 0xa4, 0xf, 0xf4, 0xfd, 0xe3, 0x2e, 0x1, 0xf5, ...}, ...)                                       /home/vtamara/go/pkg/mod/github.com/vtamara/coreth@v0.13.8-0.20240729140257-9562eb5286e7/trie/database.go:160 +0x58                                     
+github.com/ava-labs/coreth/core.(*cappedMemoryTrieWriter).AcceptTrie(0xc002af3f00, 0xc0248510a0)                                                                        /home/vtamara/go/pkg/mod/github.com/vtamara/coreth@v0.13.8-0.20240729140257-9562eb5286e7/core/state_manager.go:155 +0xff                                
+github.com/ava-labs/coreth/core.(*BlockChain).startAcceptor.func1()                                                                                                     /home/vtamara/go/pkg/mod/github.com/vtamara/coreth@v0.13.8-0.20240729140257-9562eb5286e7/core/blockchain.go:637 +0x27                                   
+github.com/ava-labs/coreth/core.(*BlockChain).flattenSnapshot(0xc0063e9088, 0xc005e1df60, {0xfb, 0xaf, 0x0, 0x2f, 0x71, 0xa0, 0x93, 0xc5, ...})                         /home/vtamara/go/pkg/mod/github.com/vtamara/coreth@v0.13.8-0.20240729140257-9562eb5286e7/core/blockchain.go:574 +0x58                                   
+github.com/ava-labs/coreth/core.(*BlockChain).startAcceptor(0xc0063e9088)                                                                                               /home/vtamara/go/pkg/mod/github.com/vtamara/coreth@v0.13.8-0.20240729140257-9562eb5286e7/core/blockchain.go:636 +0x278                                  
+created by github.com/ava-labs/coreth/core.NewBlockChain in goroutine 922                                                                                               /home/vtamara/go/pkg/mod/github.com/vtamara/coreth@v0.13.8-0.20240729140257-9562eb5286e7/core/blockchain.go:434 +0x1227              
+```
+
+We increased the memory as follows and restarted:
+
+```
+%  ulimit -a
+-t: cpu time (seconds)              unlimited                                                                                                                   -f: file size (blocks)              unlimited
+-d: data seg size (kbytes)          1572864                                                                                                                     -s: stack size (kbytes)             4096 
+-c: core file size (blocks)         unlimited                                                                                                                   -m: resident set size (kbytes)      14045680
+-l: locked-in-memory size (kbytes)  87381                                                                                                                       -u: processes                       256
+-n: file descriptors                512
+ % ulimit -d 15000000
+```
+
+
 # 2. Platform 3
 
 * Intel Core i5-8265U CPU @ 1.60GHz
