@@ -198,8 +198,6 @@ github.com/ava-labs/coreth/core.(*BlockChain).startAcceptor(0xc0063e9088)       
 created by github.com/ava-labs/coreth/core.NewBlockChain in goroutine 922                                                                                               /home/vtamara/go/pkg/mod/github.com/vtamara/coreth@v0.13.8-0.20240729140257-9562eb5286e7/core/blockchain.go:434 +0x1227              
 ```
 
-In day 19th the machine blocked, we decided to move avalanchego to a different computer, see below Platform 4.
-
 We increased the memory as follows and restarted:
 
 ```
@@ -211,6 +209,10 @@ We increased the memory as follows and restarted:
 -n: file descriptors                512
  % ulimit -d 15000000
 ```
+
+
+
+In day 19th the machine blocked, we decided to move avalanchego to a different computer, see below Platform 4.
 
 
 # 3. Platform 3
