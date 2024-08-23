@@ -198,6 +198,8 @@ github.com/ava-labs/coreth/core.(*BlockChain).startAcceptor(0xc0063e9088)       
 created by github.com/ava-labs/coreth/core.NewBlockChain in goroutine 922                                                                                               /home/vtamara/go/pkg/mod/github.com/vtamara/coreth@v0.13.8-0.20240729140257-9562eb5286e7/core/blockchain.go:434 +0x1227              
 ```
 
+In day 19th the machine blocked, we decided to move avalanchego to a different computer, see below Platform 4.
+
 We increased the memory as follows and restarted:
 
 ```
@@ -211,7 +213,7 @@ We increased the memory as follows and restarted:
 ```
 
 
-# 2. Platform 3
+# 3. Platform 3
 
 * Intel Core i5-8265U CPU @ 1.60GHz
 * 16G en RAM
@@ -242,3 +244,13 @@ It compiles and the all the regression test passed with one exception:
 FAIL                                    
 coverage: 13.7% of statements
 ```
+
+# Platform 4 
+
+* AMD FX(tm)-4300 Quad-Core Processor, 3817.33 MHz
+* 16G en RAM
+* 1T en disco
+* adJ 7.5
+* go 1.22.1
+
+After compiling avalanchego,and following instructions to backup and restore of https://docs.avax.network/nodes/maintain/backup-restore, we moved the directory `~/.avalanchego` of Platform 2 to continue validating in different machine.
