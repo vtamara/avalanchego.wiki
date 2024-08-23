@@ -36,7 +36,7 @@ The installation of the base system is straightforward.  After the first boot X-
   
       ```
         % ulimit -n 32768
-        % ulimit -d 7716864
+        % ulimit -d 15000000
         % ulimit -m 64355676
       ```
 
