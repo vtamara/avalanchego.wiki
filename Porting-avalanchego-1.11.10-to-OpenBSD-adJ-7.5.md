@@ -256,3 +256,15 @@ coverage: 13.7% of statements
 * go 1.22.1
 
 After compiling avalanchego,and following instructions to backup and restore of https://docs.avax.network/nodes/maintain/backup-restore, we moved the directory `~/.avalanchego` of Platform 2 to continue validating in different machine.
+
+Since this computer is behind a firewall, `--http-host` will not accept the public address but `--public-ip` will help:
+
+```
+./build/avalanchego --http-host=0.0.0.0 --public-ip 190.71.138.118 --network-id=fuji
+```
+
+I understood the problem by checking <https://subnets-test.avax.network/validators/NodeID-6d4VNVPxnk8g4NHfFR2ombAz1W23454pw?validatorTab=health_check>  (and looked for solution until it presented all Yes in the botton)
+
+![image](https://github.com/user-attachments/assets/46cfb6d2-304e-4909-a857-61d76047a189)
+
+
