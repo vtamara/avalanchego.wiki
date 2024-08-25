@@ -267,4 +267,6 @@ I understood the problem by checking <https://subnets-test.avax.network/validato
 
 ![image](https://github.com/user-attachments/assets/46cfb6d2-304e-4909-a857-61d76047a189)
 
+Subscribed to notifications for this node at https://notify.avax.network/
+
 
