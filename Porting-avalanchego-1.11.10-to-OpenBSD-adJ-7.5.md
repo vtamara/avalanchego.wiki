@@ -269,4 +269,7 @@ I understood the problem by checking <https://subnets-test.avax.network/validato
 
 Subscribed to notifications for this node at https://notify.avax.network/
 
+1 month of validation finished.
+With more experience we started a second round of validation for 1 month.
+
 
