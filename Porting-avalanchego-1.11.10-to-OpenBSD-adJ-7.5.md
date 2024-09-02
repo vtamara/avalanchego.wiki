@@ -270,6 +270,6 @@ I understood the problem by checking <https://subnets-test.avax.network/validato
 Subscribed to notifications for this node at https://notify.avax.network/
 
 1 month of validation finished.
-With more experience we started a second round of validation for 1 month.
+With more experience we started a second round of validation for 1 month.  This is the transaction: https://subnets-test.avax.network/p-chain/tx/e9BhWSwZ3hz6QHMT2pajDhhUhw3816FWr1zE1Y8acA2jWk39R
 
 
