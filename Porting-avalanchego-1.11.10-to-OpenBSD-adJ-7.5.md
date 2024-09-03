@@ -275,4 +275,7 @@ On 2nd September, with more experience we started a second round of validation f
 
 3rd September we closed in the firewall the port 9650 and left opened just port 9651, trying to follow: https://raw.githubusercontent.com/ava-labs/avalanche-docs/master/scripts/avalanchego-installer.sh
 
+Before the health was 99.99, after dropped to 99.95, we will see:
+![image](https://github.com/user-attachments/assets/c5862242-5dc0-4e8e-b5d8-2a8f08ff123f)
+
 
